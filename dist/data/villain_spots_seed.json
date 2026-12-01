@@ -1,0 +1,8232 @@
+{
+ "meta": {
+  "version": 1,
+  "note": "baseline is null everywhere: GTO baselines for 4-handed and 6-handed must come from solver exports Tiger supplies. Exploit answers are rule-based from opponent_profiles.json. A driver stat with n under 100 makes the spot lean (not graded).",
+  "hero": "Tiger",
+  "counts": {
+   "real": 39,
+   "fabricated": 65
+  }
+ },
+ "templates": {
+  "defend_vs_wide_3bettor": {
+   "title": "Defend vs a wide 3-bettor",
+   "street": "preflop",
+   "options": [
+    "fold",
+    "call",
+    "4bet"
+   ],
+   "rule": "Call wider in position with suited and playable hands; 4-bet only for value; fold weak offsuit hands."
+  },
+  "three_bet_bluff_vs_non_folder": {
+   "title": "Do not 3-bet bluff a player who will not fold",
+   "street": "preflop",
+   "options": [
+    "fold",
+    "call",
+    "3bet"
+   ],
+   "rule": "Never 3-bet bluff; call playable hands and fold the rest."
+  },
+  "iso_raise_limper": {
+   "title": "Raise over the limper",
+   "street": "preflop",
+   "options": [
+    "check_or_fold",
+    "raise_4_5bb"
+   ],
+   "rule": "Raise 4-5bb with a wide range over his limp; he calls raises too often to fold out."
+  },
+  "big_open_defense": {
+   "title": "Defend vs an oversized open",
+   "street": "preflop",
+   "options": [
+    "fold",
+    "call",
+    "3bet_value"
+   ],
+   "rule": "Tighten the calling range against a 5bb open; 3-bet for value."
+  },
+  "defend_vs_wide_cbet": {
+   "title": "Defend vs a wide c-bettor",
+   "street": "flop",
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "rule": "Call with any piece or a draw, raise strong hands; fold pure air."
+  },
+  "river_vs_value_heavy_bettor": {
+   "title": "River bet from a value-heavy bettor",
+   "street": "river",
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "rule": "Call with top pair or better; fold bluff-catchers."
+  },
+  "river_bluff_vs_over_folder": {
+   "title": "Bluff the river vs an over-folder",
+   "street": "river",
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "rule": "Bet 50-75% pot with missed hands."
+  },
+  "thin_value_vs_caller": {
+   "title": "Bet thin for value vs a caller",
+   "street": "river",
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "rule": "Bet 33-50% pot with second pair or weak top pair."
+  },
+  "stab_vs_low_cbettor": {
+   "title": "Stab after he checks the flop",
+   "street": "flop",
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "rule": "Bet 50-66% pot with weak hands and draws after he checks as the raiser."
+  },
+  "barrel_vs_over_folder": {
+   "title": "Barrel the turn vs an over-folder",
+   "street": "turn",
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+  }
+ },
+ "spots": [
+  {
+   "id": "villain c-stab-vs-low-cbettor-real-1",
+   "kind": "villain_real",
+   "template": "stab_vs_low_cbettor",
+   "title": "Stab after he checks the flop",
+   "villain": "Villain C",
+   "tableSize": 4,
+   "effectiveStackBb": 58,
+   "heroPos": "BB",
+   "villainPos": "SB",
+   "street": "flop",
+   "heroHand": [
+    "7d",
+    "Tc"
+   ],
+   "board": [
+    "8h",
+    "5c",
+    "3d"
+   ],
+   "history": [
+    "Villain D (BTN) folds",
+    "Villain C (SB) raises to 2.0bb",
+    "Tiger (BB) calls 1.0bb",
+    "--- FLOP [8h 5c 3d]",
+    "Villain C (SB) checks"
+   ],
+   "potBb": 4.0,
+   "toCallBb": 0.0,
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "bet_50pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C c-bets only 33.5% (n=245) and folds to flop bets 66.8% (n=349). After he checks, bet.",
+    "rule": "Bet 50-66% pot with weak hands and draws after he checks as the raiser."
+   },
+   "driverStats": [
+    {
+     "ref": "villain c.cbet_flop",
+     "label": "Flop c-bet %",
+     "value_pct": 33.5,
+     "n": 245,
+     "status": "graded"
+    },
+    {
+     "ref": "villain c.fold_to_bet_flop",
+     "label": "Folds to a flop bet %",
+     "value_pct": 66.8,
+     "n": 349,
+     "status": "graded",
+     "benchmark_pct": 37.1,
+     "benchmark_approximate": true
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-05-24",
+    "psHandId": 250000000099
+   },
+   "whatTigerDid": "checks",
+   "difficulty": 2,
+   "tags": [
+    "stab_vs_low_cbettor",
+    "villain c",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 3-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "graded"
+  },
+  {
+   "id": "villain c-stab-vs-low-cbettor-real-2",
+   "kind": "villain_real",
+   "template": "stab_vs_low_cbettor",
+   "title": "Stab after he checks the flop",
+   "villain": "Villain C",
+   "tableSize": 4,
+   "effectiveStackBb": 140,
+   "heroPos": "BB",
+   "villainPos": "SB",
+   "street": "flop",
+   "heroHand": [
+    "Qd",
+    "5d"
+   ],
+   "board": [
+    "4s",
+    "Jd",
+    "Ks"
+   ],
+   "history": [
+    "Villain D (BTN) folds",
+    "Villain C (SB) raises to 3.0bb",
+    "Tiger (BB) calls 2.0bb",
+    "--- FLOP [4s Jd Ks]",
+    "Villain C (SB) checks"
+   ],
+   "potBb": 6.0,
+   "toCallBb": 0.0,
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "bet_50pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C c-bets only 33.5% (n=245) and folds to flop bets 66.8% (n=349). After he checks, bet.",
+    "rule": "Bet 50-66% pot with weak hands and draws after he checks as the raiser."
+   },
+   "driverStats": [
+    {
+     "ref": "villain c.cbet_flop",
+     "label": "Flop c-bet %",
+     "value_pct": 33.5,
+     "n": 245,
+     "status": "graded"
+    },
+    {
+     "ref": "villain c.fold_to_bet_flop",
+     "label": "Folds to a flop bet %",
+     "value_pct": 66.8,
+     "n": 349,
+     "status": "graded",
+     "benchmark_pct": 37.1,
+     "benchmark_approximate": true
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-21",
+    "psHandId": 250000001597
+   },
+   "whatTigerDid": "checks",
+   "difficulty": 2,
+   "tags": [
+    "stab_vs_low_cbettor",
+    "villain c",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 3-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "graded"
+  },
+  {
+   "id": "villain c-river-vs-value-heavy-bettor-real-1",
+   "kind": "villain_real",
+   "template": "river_vs_value_heavy_bettor",
+   "title": "River bet from a value-heavy bettor",
+   "villain": "Villain C",
+   "tableSize": 4,
+   "effectiveStackBb": 73,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "5h",
+    "6h"
+   ],
+   "board": [
+    "Js",
+    "Qd",
+    "3c",
+    "8c",
+    "9d"
+   ],
+   "history": [
+    "Tiger (BTN) calls 1.0bb",
+    "Villain D (SB) folds",
+    "Villain C (BB) raises to 3.5bb",
+    "Tiger (BTN) calls 2.5bb",
+    "--- FLOP [Js Qd 3c]",
+    "Villain C (BB) checks",
+    "Tiger (BTN) checks",
+    "--- TURN [Js Qd 3c 8c]",
+    "Villain C (BB) checks",
+    "Tiger (BTN) checks",
+    "--- RIVER [Js Qd 3c 8c 9d]",
+    "Villain C (BB) bets 7.5bb"
+   ],
+   "potBb": 15.0,
+   "toCallBb": 7.5,
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [],
+    "why": "Only 21.7% of Villain C's shown-down river bets were weak hands (n=23) and he wins 69.4% of showdowns. Fold bluff-catchers and call with top pair or better.",
+    "rule": "Call with top pair or better; fold bluff-catchers."
+   },
+   "driverStats": [
+    {
+     "ref": "villain c.river_aggression_weak_at_showdown",
+     "label": "Weak hands in shown-down river bets %",
+     "value_pct": 21.7,
+     "n": 23,
+     "status": "hidden"
+    },
+    {
+     "ref": "villain c.wsd",
+     "label": "Wins at showdown %",
+     "value_pct": 69.4,
+     "n": 170,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-05-24",
+    "psHandId": 250000000078
+   },
+   "whatTigerDid": "folds",
+   "difficulty": 2,
+   "tags": [
+    "river_vs_value_heavy_bettor",
+    "villain c",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 3-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "hidden"
+  },
+  {
+   "id": "villain c-river-vs-value-heavy-bettor-real-2",
+   "kind": "villain_real",
+   "template": "river_vs_value_heavy_bettor",
+   "title": "River bet from a value-heavy bettor",
+   "villain": "Villain C",
+   "tableSize": 4,
+   "effectiveStackBb": 71,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "6s",
+    "Ts"
+   ],
+   "board": [
+    "Th",
+    "Qs",
+    "5h",
+    "Tc",
+    "8h"
+   ],
+   "history": [
+    "Tiger (BTN) calls 1.0bb",
+    "Villain D (SB) folds",
+    "Villain C (BB) checks",
+    "--- FLOP [Th Qs 5h]",
+    "Villain C (BB) bets 1.9bb",
+    "Tiger (BTN) calls 1.9bb",
+    "--- TURN [Th Qs 5h Tc]",
+    "Villain C (BB) checks",
+    "Tiger (BTN) checks",
+    "--- RIVER [Th Qs 5h Tc 8h]",
+    "Villain C (BB) bets 6.2bb"
+   ],
+   "potBb": 12.5,
+   "toCallBb": 6.2,
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [],
+    "why": "Only 21.7% of Villain C's shown-down river bets were weak hands (n=23) and he wins 69.4% of showdowns. Fold bluff-catchers and call with top pair or better.",
+    "rule": "Call with top pair or better; fold bluff-catchers."
+   },
+   "driverStats": [
+    {
+     "ref": "villain c.river_aggression_weak_at_showdown",
+     "label": "Weak hands in shown-down river bets %",
+     "value_pct": 21.7,
+     "n": 23,
+     "status": "hidden"
+    },
+    {
+     "ref": "villain c.wsd",
+     "label": "Wins at showdown %",
+     "value_pct": 69.4,
+     "n": 170,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-05-24",
+    "psHandId": 250000000084
+   },
+   "whatTigerDid": "raises $9.36 to $15.60",
+   "difficulty": 2,
+   "tags": [
+    "river_vs_value_heavy_bettor",
+    "villain c",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 3-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "hidden"
+  },
+  {
+   "id": "villain d-iso-raise-limper-real-1",
+   "kind": "villain_real",
+   "template": "iso_raise_limper",
+   "title": "Raise over the limper",
+   "villain": "Villain D",
+   "tableSize": 4,
+   "effectiveStackBb": 110,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "pre",
+   "heroHand": [
+    "4h",
+    "9d"
+   ],
+   "board": [],
+   "history": [
+    "Villain D (BTN) calls 1.0bb",
+    "Villain C (SB) folds"
+   ],
+   "potBb": 2.5,
+   "toCallBb": 0.0,
+   "options": [
+    "check_or_fold",
+    "raise_4_5bb"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "check_or_fold",
+    "acceptable": [
+     "check_or_fold"
+    ],
+    "forbidden": [],
+    "why": "Villain D limps 24.3% of the time when first in (n=913) and folds the big blind to opens 14.0% of the time. Raise to 4-5bb with a wide range.",
+    "rule": "Raise 4-5bb with a wide range over his limp; he calls raises too often to fold out."
+   },
+   "driverStats": [
+    {
+     "ref": "villain d.open_limp_when_first_in",
+     "label": "Limps when first in %",
+     "value_pct": 24.3,
+     "n": 913,
+     "status": "graded"
+    },
+    {
+     "ref": "villain d.bb_fold_vs_open",
+     "label": "Folds BB vs open %",
+     "value_pct": 14.0,
+     "n": 393,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-05-24",
+    "psHandId": 250000000040
+   },
+   "whatTigerDid": "checks",
+   "difficulty": 2,
+   "tags": [
+    "iso_raise_limper",
+    "villain d",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 3-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "graded"
+  },
+  {
+   "id": "villain d-iso-raise-limper-real-2",
+   "kind": "villain_real",
+   "template": "iso_raise_limper",
+   "title": "Raise over the limper",
+   "villain": "Villain D",
+   "tableSize": 4,
+   "effectiveStackBb": 160,
+   "heroPos": "BB",
+   "villainPos": "BTN/SB",
+   "street": "pre",
+   "heroHand": [
+    "Kh",
+    "5s"
+   ],
+   "board": [],
+   "history": [
+    "Villain D (BTN/SB) calls 0.5bb"
+   ],
+   "potBb": 2.0,
+   "toCallBb": 0.0,
+   "options": [
+    "check_or_fold",
+    "raise_4_5bb"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "raise_4_5bb",
+    "acceptable": [
+     "raise_4_5bb"
+    ],
+    "forbidden": [],
+    "why": "Villain D limps 24.3% of the time when first in (n=913) and folds the big blind to opens 14.0% of the time. Raise to 4-5bb with a wide range.",
+    "rule": "Raise 4-5bb with a wide range over his limp; he calls raises too often to fold out."
+   },
+   "driverStats": [
+    {
+     "ref": "villain d.open_limp_when_first_in",
+     "label": "Limps when first in %",
+     "value_pct": 24.3,
+     "n": 913,
+     "status": "graded"
+    },
+    {
+     "ref": "villain d.bb_fold_vs_open",
+     "label": "Folds BB vs open %",
+     "value_pct": 14.0,
+     "n": 393,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-06",
+    "psHandId": 250000000609
+   },
+   "whatTigerDid": "checks",
+   "difficulty": 2,
+   "tags": [
+    "iso_raise_limper",
+    "villain d",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 2-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "graded"
+  },
+  {
+   "id": "villain d-river-bluff-vs-over-folder-real-1",
+   "kind": "villain_real",
+   "template": "river_bluff_vs_over_folder",
+   "title": "Bluff the river vs an over-folder",
+   "villain": "Villain D",
+   "tableSize": 4,
+   "effectiveStackBb": 194,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "river",
+   "heroHand": [
+    "2d",
+    "3c"
+   ],
+   "board": [
+    "Ts",
+    "Tc",
+    "4d",
+    "5h",
+    "8c"
+   ],
+   "history": [
+    "Villain D (BTN) raises to 3.5bb",
+    "Villain C (SB) folds",
+    "Tiger (BB) calls 2.5bb",
+    "--- FLOP [Ts Tc 4d]",
+    "Tiger (BB) checks",
+    "Villain D (BTN) checks",
+    "--- TURN [Ts Tc 4d 5h]",
+    "Tiger (BB) checks",
+    "Villain D (BTN) checks",
+    "--- RIVER [Ts Tc 4d 5h 8c]"
+   ],
+   "potBb": 7.5,
+   "toCallBb": 0.0,
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain D folds to river bets 58.5% of the time versus a ~~42.1% benchmark (n=130). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "driverStats": [
+    {
+     "ref": "villain d.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 58.5,
+     "n": 130,
+     "status": "graded",
+     "benchmark_pct": 42.1,
+     "benchmark_approximate": true
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-21",
+    "psHandId": 250000001644
+   },
+   "whatTigerDid": "checks",
+   "difficulty": 2,
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain d",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 3-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "graded"
+  },
+  {
+   "id": "villain d-river-bluff-vs-over-folder-real-2",
+   "kind": "villain_real",
+   "template": "river_bluff_vs_over_folder",
+   "title": "Bluff the river vs an over-folder",
+   "villain": "Villain D",
+   "tableSize": 4,
+   "effectiveStackBb": 132,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "river",
+   "heroHand": [
+    "Qc",
+    "9h"
+   ],
+   "board": [
+    "7s",
+    "7h",
+    "2c",
+    "3h",
+    "Ad"
+   ],
+   "history": [
+    "Villain D (BTN) raises to 3.5bb",
+    "Villain C (SB) folds",
+    "Tiger (BB) calls 2.5bb",
+    "--- FLOP [7s 7h 2c]",
+    "Tiger (BB) checks",
+    "Villain D (BTN) checks",
+    "--- TURN [7s 7h 2c 3h]",
+    "Tiger (BB) checks",
+    "Villain D (BTN) bets 3.8bb",
+    "Tiger (BB) calls 3.8bb",
+    "--- RIVER [7s 7h 2c 3h Ad]"
+   ],
+   "potBb": 15.0,
+   "toCallBb": 0.0,
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain D folds to river bets 58.5% of the time versus a ~~42.1% benchmark (n=130). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "driverStats": [
+    {
+     "ref": "villain d.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 58.5,
+     "n": 130,
+     "status": "graded",
+     "benchmark_pct": 42.1,
+     "benchmark_approximate": true
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-21",
+    "psHandId": 250000001513
+   },
+   "whatTigerDid": "checks",
+   "difficulty": 2,
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain d",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 3-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "graded"
+  },
+  {
+   "id": "villain c-barrel-vs-over-folder-real-1",
+   "kind": "villain_real",
+   "template": "barrel_vs_over_folder",
+   "title": "Barrel the turn vs an over-folder",
+   "villain": "Villain C",
+   "tableSize": 4,
+   "effectiveStackBb": 119,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "turn",
+   "heroHand": [
+    "Ah",
+    "2h"
+   ],
+   "board": [
+    "7h",
+    "Th",
+    "9c",
+    "Jd"
+   ],
+   "history": [
+    "Tiger (BTN) raises to 3.5bb",
+    "Villain D (SB) folds",
+    "Villain C (BB) calls 2.5bb",
+    "--- FLOP [7h Th 9c]",
+    "Villain C (BB) checks",
+    "Tiger (BTN) bets 3.8bb",
+    "Villain C (BB) calls 3.8bb",
+    "--- TURN [7h Th 9c Jd]",
+    "Villain C (BB) checks"
+   ],
+   "potBb": 15.0,
+   "toCallBb": 0.0,
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C folds to turn bets 57.5% of the time versus a ~~38.9% benchmark (n=214). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "driverStats": [
+    {
+     "ref": "villain c.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 57.5,
+     "n": 214,
+     "status": "graded",
+     "benchmark_pct": 38.9,
+     "benchmark_approximate": true
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-21",
+    "psHandId": 250000001566
+   },
+   "whatTigerDid": "checks",
+   "difficulty": 2,
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain c",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 3-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "graded"
+  },
+  {
+   "id": "villain c-barrel-vs-over-folder-real-2",
+   "kind": "villain_real",
+   "template": "barrel_vs_over_folder",
+   "title": "Barrel the turn vs an over-folder",
+   "villain": "Villain C",
+   "tableSize": 4,
+   "effectiveStackBb": 139,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "turn",
+   "heroHand": [
+    "8c",
+    "2c"
+   ],
+   "board": [
+    "Th",
+    "Tc",
+    "Qc",
+    "3d"
+   ],
+   "history": [
+    "Tiger (BTN) raises to 2.9bb",
+    "Villain D (SB) folds",
+    "Villain C (BB) calls 1.9bb",
+    "--- FLOP [Th Tc Qc]",
+    "Villain C (BB) checks",
+    "Tiger (BTN) bets 4.7bb",
+    "Villain C (BB) calls 4.7bb",
+    "--- TURN [Th Tc Qc 3d]",
+    "Villain C (BB) checks"
+   ],
+   "potBb": 15.6,
+   "toCallBb": 0.0,
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C folds to turn bets 57.5% of the time versus a ~~38.9% benchmark (n=214). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "driverStats": [
+    {
+     "ref": "villain c.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 57.5,
+     "n": 214,
+     "status": "graded",
+     "benchmark_pct": 38.9,
+     "benchmark_approximate": true
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-05-23",
+    "psHandId": 250000000240
+   },
+   "whatTigerDid": "checks",
+   "difficulty": 2,
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain c",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 3-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "graded"
+  },
+  {
+   "id": "villain d-thin-value-vs-caller-real-1",
+   "kind": "villain_real",
+   "template": "thin_value_vs_caller",
+   "title": "Bet thin for value vs a caller",
+   "villain": "Villain D",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "SB",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "9h",
+    "8d"
+   ],
+   "board": [
+    "3d",
+    "Qs",
+    "9s",
+    "4d",
+    "Qd"
+   ],
+   "history": [
+    "Villain C (BTN) folds",
+    "Tiger (SB) calls 0.5bb",
+    "Villain D (BB) checks",
+    "--- FLOP [3d Qs 9s]",
+    "Tiger (SB) bets 1.5bb",
+    "Villain D (BB) calls 1.5bb",
+    "--- TURN [3d Qs 9s 4d]",
+    "Tiger (SB) bets 2.5bb",
+    "Villain D (BB) calls 2.5bb",
+    "--- RIVER [3d Qs 9s 4d Qd]"
+   ],
+   "potBb": 10.0,
+   "toCallBb": 0.0,
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "bet_33pct",
+    "acceptable": [
+     "bet_33pct",
+     "bet_50pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain D shows a pair or worse at 55.0% of showdowns (n=262), so he pays off thin value bets.",
+    "rule": "Bet 33-50% pot with second pair or weak top pair."
+   },
+   "driverStats": [
+    {
+     "ref": "villain d.showdown_weak_hands",
+     "label": "Shows a pair or worse at showdown %",
+     "value_pct": 55.0,
+     "n": 262,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-05-24",
+    "psHandId": 250000000038
+   },
+   "whatTigerDid": "bets $5.00",
+   "difficulty": 2,
+   "tags": [
+    "thin_value_vs_caller",
+    "villain d",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 3-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "graded"
+  },
+  {
+   "id": "villain d-thin-value-vs-caller-real-2",
+   "kind": "villain_real",
+   "template": "thin_value_vs_caller",
+   "title": "Bet thin for value vs a caller",
+   "villain": "Villain D",
+   "tableSize": 4,
+   "effectiveStackBb": 94,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "7d",
+    "7s"
+   ],
+   "board": [
+    "9s",
+    "9h",
+    "5s",
+    "4h",
+    "Ad"
+   ],
+   "history": [
+    "Villain C (CO) folds",
+    "Tiger (BTN) raises to 3.5bb",
+    "Villain B (SB) folds",
+    "Villain D (BB) calls 2.5bb",
+    "--- FLOP [9s 9h 5s]",
+    "Villain D (BB) bets 5.6bb",
+    "Tiger (BTN) calls 5.6bb",
+    "--- TURN [9s 9h 5s 4h]",
+    "Villain D (BB) bets 9.4bb",
+    "Tiger (BTN) calls 9.4bb",
+    "--- RIVER [9s 9h 5s 4h Ad]",
+    "Villain D (BB) checks"
+   ],
+   "potBb": 37.5,
+   "toCallBb": 0.0,
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "bet_33pct",
+    "acceptable": [
+     "bet_33pct",
+     "bet_50pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain D shows a pair or worse at 55.0% of showdowns (n=262), so he pays off thin value bets.",
+    "rule": "Bet 33-50% pot with second pair or weak top pair."
+   },
+   "driverStats": [
+    {
+     "ref": "villain d.showdown_weak_hands",
+     "label": "Shows a pair or worse at showdown %",
+     "value_pct": 55.0,
+     "n": 262,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-06",
+    "psHandId": 250000000572
+   },
+   "whatTigerDid": "checks",
+   "difficulty": 2,
+   "tags": [
+    "thin_value_vs_caller",
+    "villain d",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 4-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "graded"
+  },
+  {
+   "id": "villain b-three-bet-bluff-vs-non-folder-real-1",
+   "kind": "villain_real",
+   "template": "three_bet_bluff_vs_non_folder",
+   "title": "Do not 3-bet bluff a player who will not fold",
+   "villain": "Villain B",
+   "tableSize": 4,
+   "effectiveStackBb": 72,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "pre",
+   "heroHand": [
+    "Ad",
+    "5d"
+   ],
+   "board": [],
+   "history": [
+    "Villain D (CO) folds",
+    "Villain B (BTN) raises to 3.5bb",
+    "Villain C (SB) folds"
+   ],
+   "potBb": 5.0,
+   "toCallBb": 2.5,
+   "options": [
+    "fold",
+    "call",
+    "3bet"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [
+     "3bet"
+    ],
+    "why": "Villain B folds to a 3-bet only 8.0% of the time (n=113). A bluff 3-bet needs folds, so call or fold instead.",
+    "rule": "Never 3-bet bluff; call playable hands and fold the rest."
+   },
+   "driverStats": [
+    {
+     "ref": "villain b.fold_to_3bet",
+     "label": "Folds to a 3-bet %",
+     "value_pct": 8.0,
+     "n": 113,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-06",
+    "psHandId": 250000000558
+   },
+   "whatTigerDid": "calls $2.50",
+   "difficulty": 2,
+   "tags": [
+    "three_bet_bluff_vs_non_folder",
+    "villain b",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 4-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "graded"
+  },
+  {
+   "id": "villain b-three-bet-bluff-vs-non-folder-real-2",
+   "kind": "villain_real",
+   "template": "three_bet_bluff_vs_non_folder",
+   "title": "Do not 3-bet bluff a player who will not fold",
+   "villain": "Villain B",
+   "tableSize": 4,
+   "effectiveStackBb": 180,
+   "heroPos": "SB",
+   "villainPos": "BTN",
+   "street": "pre",
+   "heroHand": [
+    "7c",
+    "8c"
+   ],
+   "board": [],
+   "history": [
+    "Villain B (BTN) raises to 2.0bb"
+   ],
+   "potBb": 3.5,
+   "toCallBb": 1.5,
+   "options": [
+    "fold",
+    "call",
+    "3bet"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [
+     "3bet"
+    ],
+    "why": "Villain B folds to a 3-bet only 8.0% of the time (n=113). A bluff 3-bet needs folds, so call or fold instead.",
+    "rule": "Never 3-bet bluff; call playable hands and fold the rest."
+   },
+   "driverStats": [
+    {
+     "ref": "villain b.fold_to_3bet",
+     "label": "Folds to a 3-bet %",
+     "value_pct": 8.0,
+     "n": 113,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-21",
+    "psHandId": 250000001257
+   },
+   "whatTigerDid": "raises $5.00 to $7.00",
+   "difficulty": 2,
+   "tags": [
+    "three_bet_bluff_vs_non_folder",
+    "villain b",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 3-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "graded"
+  },
+  {
+   "id": "villain b-defend-vs-wide-3bettor-real-1",
+   "kind": "villain_real",
+   "template": "defend_vs_wide_3bettor",
+   "title": "Defend vs a wide 3-bettor",
+   "villain": "Villain B",
+   "tableSize": 4,
+   "effectiveStackBb": 195,
+   "heroPos": "SB",
+   "villainPos": "BB",
+   "street": "pre",
+   "heroHand": [
+    "Ah",
+    "Qd"
+   ],
+   "board": [],
+   "history": [
+    "Villain D (CO) folds",
+    "Villain C (BTN) folds",
+    "Tiger (SB) raises to 3.0bb",
+    "Villain B (BB) raises to 7.5bb"
+   ],
+   "potBb": 10.5,
+   "toCallBb": 4.5,
+   "options": [
+    "fold",
+    "call",
+    "4bet"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [],
+    "why": "Villain B 3-bets 25.8% of the time (n=779), so his 3-bet range is wide. Defend more hands in position and keep 4-bets for value.",
+    "rule": "Call wider in position with suited and playable hands; 4-bet only for value; fold weak offsuit hands."
+   },
+   "driverStats": [
+    {
+     "ref": "villain b.three_bet",
+     "label": "Overall 3-bet %",
+     "value_pct": 25.8,
+     "n": 779,
+     "status": "graded"
+    },
+    {
+     "ref": "villain b.bb_3bet_vs_open",
+     "label": "BB 3-bet vs open %",
+     "value_pct": 28.8,
+     "n": 347,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-06",
+    "psHandId": 250000000571
+   },
+   "whatTigerDid": "calls $4.50",
+   "difficulty": 2,
+   "tags": [
+    "defend_vs_wide_3bettor",
+    "villain b",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 4-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "graded"
+  },
+  {
+   "id": "villain b-defend-vs-wide-3bettor-real-2",
+   "kind": "villain_real",
+   "template": "defend_vs_wide_3bettor",
+   "title": "Defend vs a wide 3-bettor",
+   "villain": "Villain B",
+   "tableSize": 4,
+   "effectiveStackBb": 174,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "pre",
+   "heroHand": [
+    "Th",
+    "9d"
+   ],
+   "board": [],
+   "history": [
+    "Villain C (CO) folds",
+    "Tiger (BTN) raises to 2.0bb",
+    "Villain D (SB) calls 1.5bb",
+    "Villain B (BB) raises to 8.0bb"
+   ],
+   "potBb": 12.0,
+   "toCallBb": 6.0,
+   "options": [
+    "fold",
+    "call",
+    "4bet"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [],
+    "why": "Villain B 3-bets 25.8% of the time (n=779), so his 3-bet range is wide. Defend more hands in position and keep 4-bets for value.",
+    "rule": "Call wider in position with suited and playable hands; 4-bet only for value; fold weak offsuit hands."
+   },
+   "driverStats": [
+    {
+     "ref": "villain b.three_bet",
+     "label": "Overall 3-bet %",
+     "value_pct": 25.8,
+     "n": 779,
+     "status": "graded"
+    },
+    {
+     "ref": "villain b.bb_3bet_vs_open",
+     "label": "BB 3-bet vs open %",
+     "value_pct": 28.8,
+     "n": 347,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-27",
+    "psHandId": 250000002124
+   },
+   "whatTigerDid": "calls $6.00",
+   "difficulty": 2,
+   "tags": [
+    "defend_vs_wide_3bettor",
+    "villain b",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 4-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "graded"
+  },
+  {
+   "id": "villain b-river-vs-value-heavy-bettor-real-1",
+   "kind": "villain_real",
+   "template": "river_vs_value_heavy_bettor",
+   "title": "River bet from a value-heavy bettor",
+   "villain": "Villain B",
+   "tableSize": 4,
+   "effectiveStackBb": 130,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "river",
+   "heroHand": [
+    "Qs",
+    "Jh"
+   ],
+   "board": [
+    "3h",
+    "Jd",
+    "4c",
+    "9s",
+    "Tc"
+   ],
+   "history": [
+    "Villain D (CO) folds",
+    "Villain B (BTN) raises to 7.5bb",
+    "Villain C (SB) calls 7.0bb",
+    "Tiger (BB) calls 6.5bb",
+    "--- FLOP [3h Jd 4c]",
+    "Villain C (SB) checks",
+    "Tiger (BB) bets 11.2bb",
+    "Villain B (BTN) calls 11.2bb",
+    "Villain C (SB) folds",
+    "--- TURN [3h Jd 4c 9s]",
+    "Tiger (BB) bets 22.5bb",
+    "Villain B (BTN) calls 22.5bb",
+    "--- RIVER [3h Jd 4c 9s Tc]",
+    "Tiger (BB) checks",
+    "Villain B (BTN) bets 88.4bb"
+   ],
+   "potBb": 178.4,
+   "toCallBb": 88.4,
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [],
+    "why": "Only 20.8% of Villain B's shown-down river bets were weak hands (n=48) and he wins 59.5% of showdowns. Fold bluff-catchers and call with top pair or better.",
+    "rule": "Call with top pair or better; fold bluff-catchers."
+   },
+   "driverStats": [
+    {
+     "ref": "villain b.river_aggression_weak_at_showdown",
+     "label": "Weak hands in shown-down river bets %",
+     "value_pct": 20.8,
+     "n": 48,
+     "status": "lean"
+    },
+    {
+     "ref": "villain b.wsd",
+     "label": "Wins at showdown %",
+     "value_pct": 59.5,
+     "n": 227,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-27",
+    "psHandId": 250000002146
+   },
+   "whatTigerDid": "calls $88.43",
+   "difficulty": 2,
+   "tags": [
+    "river_vs_value_heavy_bettor",
+    "villain b",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 4-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "lean"
+  },
+  {
+   "id": "villain b-river-vs-value-heavy-bettor-real-2",
+   "kind": "villain_real",
+   "template": "river_vs_value_heavy_bettor",
+   "title": "River bet from a value-heavy bettor",
+   "villain": "Villain B",
+   "tableSize": 4,
+   "effectiveStackBb": 185,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "As",
+    "2c"
+   ],
+   "board": [
+    "Jd",
+    "6h",
+    "8d",
+    "Ks",
+    "6d"
+   ],
+   "history": [
+    "Tiger (BTN) raises to 3.5bb",
+    "SB folds",
+    "Villain B (BB) calls 2.5bb",
+    "--- FLOP [Jd 6h 8d]",
+    "Villain B (BB) checks",
+    "Tiger (BTN) checks",
+    "--- TURN [Jd 6h 8d Ks]",
+    "Villain B (BB) checks",
+    "Tiger (BTN) checks",
+    "--- RIVER [Jd 6h 8d Ks 6d]",
+    "Villain B (BB) bets 7.5bb"
+   ],
+   "potBb": 15.0,
+   "toCallBb": 7.5,
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [],
+    "why": "Only 20.8% of Villain B's shown-down river bets were weak hands (n=48) and he wins 59.5% of showdowns. Fold bluff-catchers and call with top pair or better.",
+    "rule": "Call with top pair or better; fold bluff-catchers."
+   },
+   "driverStats": [
+    {
+     "ref": "villain b.river_aggression_weak_at_showdown",
+     "label": "Weak hands in shown-down river bets %",
+     "value_pct": 20.8,
+     "n": 48,
+     "status": "lean"
+    },
+    {
+     "ref": "villain b.wsd",
+     "label": "Wins at showdown %",
+     "value_pct": 59.5,
+     "n": 227,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-21",
+    "psHandId": 250000001270
+   },
+   "whatTigerDid": "folds",
+   "difficulty": 2,
+   "tags": [
+    "river_vs_value_heavy_bettor",
+    "villain b",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 3-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "lean"
+  },
+  {
+   "id": "villain a-big-open-defense-real-1",
+   "kind": "villain_real",
+   "template": "big_open_defense",
+   "title": "Defend vs an oversized open",
+   "villain": "Villain A",
+   "tableSize": 4,
+   "effectiveStackBb": 82,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "pre",
+   "heroHand": [
+    "4s",
+    "2h"
+   ],
+   "board": [],
+   "history": [
+    "Villain A (BTN) raises to 4.5bb",
+    "Villain B (SB) folds"
+   ],
+   "potBb": 6.0,
+   "toCallBb": 3.5,
+   "options": [
+    "fold",
+    "call",
+    "3bet_value"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [],
+    "why": "Villain A opens to a median 5.0bb versus 3.5bb for the others (n=158). The bigger price means you need a stronger hand to defend.",
+    "rule": "Tighten the calling range against a 5bb open; 3-bet for value."
+   },
+   "driverStats": [
+    {
+     "ref": "villain a.sizing.open_raise_bb_median",
+     "label": "Median open (bb)",
+     "value": 5.0,
+     "n": 158,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-05-30",
+    "psHandId": 250000000255
+   },
+   "whatTigerDid": "calls $1.75",
+   "difficulty": 2,
+   "tags": [
+    "big_open_defense",
+    "villain a",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 3-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "graded"
+  },
+  {
+   "id": "villain a-big-open-defense-real-2",
+   "kind": "villain_real",
+   "template": "big_open_defense",
+   "title": "Defend vs an oversized open",
+   "villain": "Villain A",
+   "tableSize": 4,
+   "effectiveStackBb": 72,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "pre",
+   "heroHand": [
+    "Kd",
+    "Qc"
+   ],
+   "board": [],
+   "history": [
+    "Villain A (BTN) raises to 5.5bb",
+    "Villain D (SB) folds"
+   ],
+   "potBb": 7.0,
+   "toCallBb": 4.5,
+   "options": [
+    "fold",
+    "call",
+    "3bet_value"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [],
+    "why": "Villain A opens to a median 5.0bb versus 3.5bb for the others (n=158). The bigger price means you need a stronger hand to defend.",
+    "rule": "Tighten the calling range against a 5bb open; 3-bet for value."
+   },
+   "driverStats": [
+    {
+     "ref": "villain a.sizing.open_raise_bb_median",
+     "label": "Median open (bb)",
+     "value": 5.0,
+     "n": 158,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-11",
+    "psHandId": 250000001218
+   },
+   "whatTigerDid": "calls $4.50",
+   "difficulty": 2,
+   "tags": [
+    "big_open_defense",
+    "villain a",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 3-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "graded"
+  },
+  {
+   "id": "villain a-defend-vs-wide-cbet-real-1",
+   "kind": "villain_real",
+   "template": "defend_vs_wide_cbet",
+   "title": "Defend vs a wide c-bettor",
+   "villain": "Villain A",
+   "tableSize": 4,
+   "effectiveStackBb": 72,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "flop",
+   "heroHand": [
+    "Kd",
+    "Qc"
+   ],
+   "board": [
+    "Js",
+    "6h",
+    "9d"
+   ],
+   "history": [
+    "Villain A (BTN) raises to 5.5bb",
+    "Villain D (SB) folds",
+    "Tiger (BB) calls 4.5bb",
+    "--- FLOP [Js 6h 9d]",
+    "Tiger (BB) checks",
+    "Villain A (BTN) bets 5.8bb"
+   ],
+   "potBb": 17.2,
+   "toCallBb": 5.8,
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [],
+    "why": "Villain A c-bets 68.4% of the time (n=136) and folds to c-bets 45.1% (n=82), so his bets include a lot of air. Continue with a piece or a draw.",
+    "rule": "Call with any piece or a draw, raise strong hands; fold pure air."
+   },
+   "driverStats": [
+    {
+     "ref": "villain a.cbet_flop",
+     "label": "Flop c-bet %",
+     "value_pct": 68.4,
+     "n": 136,
+     "status": "graded"
+    },
+    {
+     "ref": "villain a.fold_to_cbet",
+     "label": "Folds to a c-bet %",
+     "value_pct": 45.1,
+     "n": 82,
+     "status": "lean"
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-11",
+    "psHandId": 250000001218
+   },
+   "whatTigerDid": "calls $5.75",
+   "difficulty": 2,
+   "tags": [
+    "defend_vs_wide_cbet",
+    "villain a",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 3-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "lean"
+  },
+  {
+   "id": "villain a-defend-vs-wide-cbet-real-2",
+   "kind": "villain_real",
+   "template": "defend_vs_wide_cbet",
+   "title": "Defend vs a wide c-bettor",
+   "villain": "Villain A",
+   "tableSize": 4,
+   "effectiveStackBb": 82,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "flop",
+   "heroHand": [
+    "4s",
+    "2h"
+   ],
+   "board": [
+    "8h",
+    "Kc",
+    "2s"
+   ],
+   "history": [
+    "Villain A (BTN) raises to 4.5bb",
+    "Villain B (SB) folds",
+    "Tiger (BB) calls 3.5bb",
+    "--- FLOP [8h Kc 2s]",
+    "Tiger (BB) checks",
+    "Villain A (BTN) bets 4.7bb"
+   ],
+   "potBb": 14.2,
+   "toCallBb": 4.7,
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [],
+    "why": "Villain A c-bets 68.4% of the time (n=136) and folds to c-bets 45.1% (n=82), so his bets include a lot of air. Continue with a piece or a draw.",
+    "rule": "Call with any piece or a draw, raise strong hands; fold pure air."
+   },
+   "driverStats": [
+    {
+     "ref": "villain a.cbet_flop",
+     "label": "Flop c-bet %",
+     "value_pct": 68.4,
+     "n": 136,
+     "status": "graded"
+    },
+    {
+     "ref": "villain a.fold_to_cbet",
+     "label": "Folds to a c-bet %",
+     "value_pct": 45.1,
+     "n": 82,
+     "status": "lean"
+    }
+   ],
+   "source": {
+    "type": "hand_history",
+    "file": "2025-05-30",
+    "psHandId": 250000000255
+   },
+   "whatTigerDid": "calls $2.37",
+   "difficulty": 2,
+   "tags": [
+    "defend_vs_wide_cbet",
+    "villain a",
+    "real"
+   ],
+   "tableSizeNote": "Dealt 3-handed at the time; the 4-handed toggle is the nearest match.",
+   "status": "lean"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "defend_vs_wide_3bettor",
+   "title": "Defend vs a wide 3-bettor",
+   "villain": "Villain B",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "CO",
+   "villainPos": "BTN",
+   "street": "preflop",
+   "heroHand": [
+    "7h",
+    "6h"
+   ],
+   "board": [],
+   "history": [
+    "Hero (CO) raises to 2.5bb",
+    "Villain B (BTN) 3-bets to 9bb",
+    "SB folds",
+    "BB folds"
+   ],
+   "potBb": 13.0,
+   "toCallBb": 6.5,
+   "options": [
+    "fold",
+    "call",
+    "4bet"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [],
+    "why": "Villain B 3-bets 25.8% of the time (n=779), so his 3-bet range is wide. Defend more hands in position and keep 4-bets for value.",
+    "rule": "Call wider in position with suited and playable hands; 4-bet only for value; fold weak offsuit hands."
+   },
+   "driverStats": [
+    {
+     "ref": "villain b.three_bet",
+     "label": "Overall 3-bet %",
+     "value_pct": 25.8,
+     "n": 779,
+     "status": "graded"
+    },
+    {
+     "ref": "villain b.bb_3bet_vs_open",
+     "label": "BB 3-bet vs open %",
+     "value_pct": 28.8,
+     "n": 347,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "defend_vs_wide_3bettor",
+    "villain b",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain b-defend-vs-wide-3bettor-fab-1"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "defend_vs_wide_3bettor",
+   "title": "Defend vs a wide 3-bettor",
+   "villain": "Villain B",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "preflop",
+   "heroHand": [
+    "Qs",
+    "Jd"
+   ],
+   "board": [],
+   "history": [
+    "Hero (BTN) raises to 3bb",
+    "SB folds",
+    "Villain B (BB) 3-bets to 11bb"
+   ],
+   "potBb": 14.5,
+   "toCallBb": 8.0,
+   "options": [
+    "fold",
+    "call",
+    "4bet"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [],
+    "why": "Villain B 3-bets 25.8% of the time (n=779), so his 3-bet range is wide. Defend more hands in position and keep 4-bets for value.",
+    "rule": "Call wider in position with suited and playable hands; 4-bet only for value; fold weak offsuit hands."
+   },
+   "driverStats": [
+    {
+     "ref": "villain b.three_bet",
+     "label": "Overall 3-bet %",
+     "value_pct": 25.8,
+     "n": 779,
+     "status": "graded"
+    },
+    {
+     "ref": "villain b.bb_3bet_vs_open",
+     "label": "BB 3-bet vs open %",
+     "value_pct": 28.8,
+     "n": 347,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "defend_vs_wide_3bettor",
+    "villain b",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain b-defend-vs-wide-3bettor-fab-2"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "three_bet_bluff_vs_non_folder",
+   "title": "Do not 3-bet bluff a player who will not fold",
+   "villain": "Villain B",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BTN",
+   "villainPos": "CO",
+   "street": "preflop",
+   "heroHand": [
+    "Ah",
+    "4s"
+   ],
+   "board": [],
+   "history": [
+    "Villain B (CO) raises to 2.5bb"
+   ],
+   "potBb": 4.0,
+   "toCallBb": 2.5,
+   "options": [
+    "fold",
+    "call",
+    "3bet"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [
+     "3bet"
+    ],
+    "why": "Villain B folds to a 3-bet only 8.0% of the time (n=113). A bluff 3-bet needs folds, so call or fold instead.",
+    "rule": "Never 3-bet bluff; call playable hands and fold the rest."
+   },
+   "driverStats": [
+    {
+     "ref": "villain b.fold_to_3bet",
+     "label": "Folds to a 3-bet %",
+     "value_pct": 8.0,
+     "n": 113,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "three_bet_bluff_vs_non_folder",
+    "villain b",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain b-three-bet-bluff-vs-non-folder-fab-1"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "three_bet_bluff_vs_non_folder",
+   "title": "Do not 3-bet bluff a player who will not fold",
+   "villain": "Villain B",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "SB",
+   "villainPos": "CO",
+   "street": "preflop",
+   "heroHand": [
+    "Ks",
+    "7s"
+   ],
+   "board": [],
+   "history": [
+    "Villain B (CO) raises to 2.5bb",
+    "BTN folds"
+   ],
+   "potBb": 4.0,
+   "toCallBb": 2.0,
+   "options": [
+    "fold",
+    "call",
+    "3bet"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [
+     "3bet"
+    ],
+    "why": "Villain B folds to a 3-bet only 8.0% of the time (n=113). A bluff 3-bet needs folds, so call or fold instead.",
+    "rule": "Never 3-bet bluff; call playable hands and fold the rest."
+   },
+   "driverStats": [
+    {
+     "ref": "villain b.fold_to_3bet",
+     "label": "Folds to a 3-bet %",
+     "value_pct": 8.0,
+     "n": 113,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "three_bet_bluff_vs_non_folder",
+    "villain b",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain b-three-bet-bluff-vs-non-folder-fab-2"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "river_vs_value_heavy_bettor",
+   "title": "River bet from a value-heavy bettor",
+   "villain": "Villain B",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "river",
+   "heroHand": [
+    "Ad",
+    "Jc"
+   ],
+   "board": [
+    "Jh",
+    "8d",
+    "4s",
+    "2c",
+    "9h"
+   ],
+   "history": [
+    "Villain B (BTN) raises to 2.5bb",
+    "Hero (BB) calls",
+    "--- FLOP [Jh 8d 4s]",
+    "Hero checks",
+    "Villain B bets 2.5bb",
+    "Hero calls",
+    "--- TURN [Jh 8d 4s 2c]",
+    "Hero checks",
+    "Villain B checks",
+    "--- RIVER [Jh 8d 4s 2c 9h]",
+    "Hero checks",
+    "Villain B bets 8.5bb (about pot)"
+   ],
+   "potBb": 22.0,
+   "toCallBb": 8.5,
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [],
+    "why": "Only 20.8% of Villain B's shown-down river bets were weak hands (n=48) and he wins 59.5% of showdowns. Fold bluff-catchers and call with top pair or better.",
+    "rule": "Call with top pair or better; fold bluff-catchers."
+   },
+   "driverStats": [
+    {
+     "ref": "villain b.river_aggression_weak_at_showdown",
+     "label": "Weak hands in shown-down river bets %",
+     "value_pct": 20.8,
+     "n": 48,
+     "status": "lean"
+    },
+    {
+     "ref": "villain b.wsd",
+     "label": "Wins at showdown %",
+     "value_pct": 59.5,
+     "n": 227,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "river_vs_value_heavy_bettor",
+    "villain b",
+    "fabricated"
+   ],
+   "status": "lean",
+   "id": "villain b-river-vs-value-heavy-bettor-fab-1"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "river_vs_value_heavy_bettor",
+   "title": "River bet from a value-heavy bettor",
+   "villain": "Villain B",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "river",
+   "heroHand": [
+    "Td",
+    "9s"
+   ],
+   "board": [
+    "Kc",
+    "9d",
+    "5h",
+    "3s",
+    "Jd"
+   ],
+   "history": [
+    "Villain B (BTN) raises to 2.5bb",
+    "Hero (BB) calls",
+    "--- FLOP [Kc 9d 5h]",
+    "Hero checks",
+    "Villain B bets 2.5bb",
+    "Hero calls",
+    "--- TURN [Kc 9d 5h 3s]",
+    "Hero checks",
+    "Villain B checks",
+    "--- RIVER [Kc 9d 5h 3s Jd]",
+    "Hero checks",
+    "Villain B bets 8bb (about pot)"
+   ],
+   "potBb": 21.0,
+   "toCallBb": 8.0,
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [],
+    "why": "Only 20.8% of Villain B's shown-down river bets were weak hands (n=48) and he wins 59.5% of showdowns. Fold bluff-catchers and call with top pair or better.",
+    "rule": "Call with top pair or better; fold bluff-catchers."
+   },
+   "driverStats": [
+    {
+     "ref": "villain b.river_aggression_weak_at_showdown",
+     "label": "Weak hands in shown-down river bets %",
+     "value_pct": 20.8,
+     "n": 48,
+     "status": "lean"
+    },
+    {
+     "ref": "villain b.wsd",
+     "label": "Wins at showdown %",
+     "value_pct": 59.5,
+     "n": 227,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "river_vs_value_heavy_bettor",
+    "villain b",
+    "fabricated"
+   ],
+   "status": "lean",
+   "id": "villain b-river-vs-value-heavy-bettor-fab-2"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "stab_vs_low_cbettor",
+   "title": "Stab after he checks the flop",
+   "villain": "Villain C",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BB",
+   "villainPos": "SB",
+   "street": "flop",
+   "heroHand": [
+    "8c",
+    "6c"
+   ],
+   "board": [
+    "Qs",
+    "7h",
+    "3d"
+   ],
+   "history": [
+    "Villain C (SB) raises to 3bb",
+    "BTN and CO fold",
+    "Hero (BB) calls",
+    "--- FLOP [Qs 7h 3d]",
+    "Villain C checks"
+   ],
+   "potBb": 6.0,
+   "toCallBb": 0.0,
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "bet_50pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C c-bets only 33.5% (n=245) and folds to flop bets 66.8% (n=349). After he checks, bet.",
+    "rule": "Bet 50-66% pot with weak hands and draws after he checks as the raiser."
+   },
+   "driverStats": [
+    {
+     "ref": "villain c.cbet_flop",
+     "label": "Flop c-bet %",
+     "value_pct": 33.5,
+     "n": 245,
+     "status": "graded"
+    },
+    {
+     "ref": "villain c.fold_to_bet_flop",
+     "label": "Folds to a flop bet %",
+     "value_pct": 66.8,
+     "n": 349,
+     "status": "graded",
+     "benchmark_pct": 37.1,
+     "benchmark_approximate": true
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "stab_vs_low_cbettor",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain c-stab-vs-low-cbettor-fab-1"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "stab_vs_low_cbettor",
+   "title": "Stab after he checks the flop",
+   "villain": "Villain C",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BB",
+   "villainPos": "SB",
+   "street": "flop",
+   "heroHand": [
+    "Kh",
+    "Jd"
+   ],
+   "board": [
+    "Ac",
+    "8d",
+    "4h"
+   ],
+   "history": [
+    "Villain C (SB) raises to 3bb",
+    "BTN and CO fold",
+    "Hero (BB) calls",
+    "--- FLOP [Ac 8d 4h]",
+    "Villain C checks"
+   ],
+   "potBb": 6.0,
+   "toCallBb": 0.0,
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "bet_50pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C c-bets only 33.5% (n=245) and folds to flop bets 66.8% (n=349). After he checks, bet.",
+    "rule": "Bet 50-66% pot with weak hands and draws after he checks as the raiser."
+   },
+   "driverStats": [
+    {
+     "ref": "villain c.cbet_flop",
+     "label": "Flop c-bet %",
+     "value_pct": 33.5,
+     "n": 245,
+     "status": "graded"
+    },
+    {
+     "ref": "villain c.fold_to_bet_flop",
+     "label": "Folds to a flop bet %",
+     "value_pct": 66.8,
+     "n": 349,
+     "status": "graded",
+     "benchmark_pct": 37.1,
+     "benchmark_approximate": true
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "stab_vs_low_cbettor",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain c-stab-vs-low-cbettor-fab-2"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "barrel_vs_over_folder",
+   "title": "Barrel the turn vs an over-folder",
+   "villain": "Villain C",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "CO",
+   "villainPos": "BB",
+   "street": "turn",
+   "heroHand": [
+    "Ac",
+    "Qd"
+   ],
+   "board": [
+    "Tc",
+    "6h",
+    "2d",
+    "9s"
+   ],
+   "history": [
+    "Hero (CO) raises to 2.5bb",
+    "Villain C (BB) calls",
+    "--- FLOP [Tc 6h 2d]",
+    "Villain C checks",
+    "Hero bets 3bb",
+    "Villain C calls",
+    "--- TURN [Tc 6h 2d 9s]",
+    "Villain C checks"
+   ],
+   "potBb": 11.5,
+   "toCallBb": 0.0,
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C folds to turn bets 57.5% of the time versus a ~~38.9% benchmark (n=214). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "driverStats": [
+    {
+     "ref": "villain c.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 57.5,
+     "n": 214,
+     "status": "graded",
+     "benchmark_pct": 38.9,
+     "benchmark_approximate": true
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain c-barrel-vs-over-folder-fab-1"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "barrel_vs_over_folder",
+   "title": "Barrel the turn vs an over-folder",
+   "villain": "Villain C",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "turn",
+   "heroHand": [
+    "5s",
+    "4s"
+   ],
+   "board": [
+    "7s",
+    "7d",
+    "3c",
+    "Jh"
+   ],
+   "history": [
+    "Hero (BTN) raises to 2.5bb",
+    "Villain C (BB) calls",
+    "--- FLOP [7s 7d 3c]",
+    "Villain C checks",
+    "Hero bets 2.5bb",
+    "Villain C calls",
+    "--- TURN [7s 7d 3c Jh]",
+    "Villain C checks"
+   ],
+   "potBb": 10.5,
+   "toCallBb": 0.0,
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C folds to turn bets 57.5% of the time versus a ~~38.9% benchmark (n=214). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "driverStats": [
+    {
+     "ref": "villain c.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 57.5,
+     "n": 214,
+     "status": "graded",
+     "benchmark_pct": 38.9,
+     "benchmark_approximate": true
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain c-barrel-vs-over-folder-fab-2"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "river_vs_value_heavy_bettor",
+   "title": "River bet from a value-heavy bettor",
+   "villain": "Villain C",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "9c",
+    "9d"
+   ],
+   "board": [
+    "Kh",
+    "Jd",
+    "5s",
+    "3c",
+    "2h"
+   ],
+   "history": [
+    "Hero (BTN) raises to 2.5bb",
+    "Villain C (BB) calls",
+    "--- FLOP [Kh Jd 5s]",
+    "Villain C checks",
+    "Hero checks",
+    "--- TURN [Kh Jd 5s 3c]",
+    "Villain C checks",
+    "Hero checks",
+    "--- RIVER [Kh Jd 5s 3c 2h]",
+    "Villain C bets 3.5bb (75% pot)"
+   ],
+   "potBb": 8.2,
+   "toCallBb": 3.5,
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [],
+    "why": "Only 21.7% of Villain C's shown-down river bets were weak hands (n=23) and he wins 69.4% of showdowns. Fold bluff-catchers and call with top pair or better.",
+    "rule": "Call with top pair or better; fold bluff-catchers."
+   },
+   "driverStats": [
+    {
+     "ref": "villain c.river_aggression_weak_at_showdown",
+     "label": "Weak hands in shown-down river bets %",
+     "value_pct": 21.7,
+     "n": 23,
+     "status": "hidden"
+    },
+    {
+     "ref": "villain c.wsd",
+     "label": "Wins at showdown %",
+     "value_pct": 69.4,
+     "n": 170,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "river_vs_value_heavy_bettor",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "hidden",
+   "id": "villain c-river-vs-value-heavy-bettor-fab-1"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "river_vs_value_heavy_bettor",
+   "title": "River bet from a value-heavy bettor",
+   "villain": "Villain C",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "Kd",
+    "Qh"
+   ],
+   "board": [
+    "Kc",
+    "8s",
+    "6d",
+    "2h",
+    "4c"
+   ],
+   "history": [
+    "Hero (BTN) raises to 2.5bb",
+    "Villain C (BB) calls",
+    "--- FLOP [Kc 8s 6d]",
+    "Villain C checks",
+    "Hero checks",
+    "--- TURN [Kc 8s 6d 2h]",
+    "Villain C checks",
+    "Hero checks",
+    "--- RIVER [Kc 8s 6d 2h 4c]",
+    "Villain C bets 4bb (75% pot)"
+   ],
+   "potBb": 9.4,
+   "toCallBb": 4.0,
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [],
+    "why": "Only 21.7% of Villain C's shown-down river bets were weak hands (n=23) and he wins 69.4% of showdowns. Fold bluff-catchers and call with top pair or better.",
+    "rule": "Call with top pair or better; fold bluff-catchers."
+   },
+   "driverStats": [
+    {
+     "ref": "villain c.river_aggression_weak_at_showdown",
+     "label": "Weak hands in shown-down river bets %",
+     "value_pct": 21.7,
+     "n": 23,
+     "status": "hidden"
+    },
+    {
+     "ref": "villain c.wsd",
+     "label": "Wins at showdown %",
+     "value_pct": 69.4,
+     "n": 170,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "river_vs_value_heavy_bettor",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "hidden",
+   "id": "villain c-river-vs-value-heavy-bettor-fab-2"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "iso_raise_limper",
+   "title": "Raise over the limper",
+   "villain": "Villain D",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BTN",
+   "villainPos": "CO",
+   "street": "preflop",
+   "heroHand": [
+    "Qd",
+    "9d"
+   ],
+   "board": [],
+   "history": [
+    "Villain D (CO) limps 1bb"
+   ],
+   "potBb": 2.5,
+   "toCallBb": 1.0,
+   "options": [
+    "check_or_fold",
+    "raise_4_5bb"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "raise_4_5bb",
+    "acceptable": [
+     "raise_4_5bb"
+    ],
+    "forbidden": [],
+    "why": "Villain D limps 24.3% of the time when first in (n=913) and folds the big blind to opens 14.0% of the time. Raise to 4-5bb with a wide range.",
+    "rule": "Raise 4-5bb with a wide range over his limp; he calls raises too often to fold out."
+   },
+   "driverStats": [
+    {
+     "ref": "villain d.open_limp_when_first_in",
+     "label": "Limps when first in %",
+     "value_pct": 24.3,
+     "n": 913,
+     "status": "graded"
+    },
+    {
+     "ref": "villain d.bb_fold_vs_open",
+     "label": "Folds BB vs open %",
+     "value_pct": 14.0,
+     "n": 393,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "iso_raise_limper",
+    "villain d",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain d-iso-raise-limper-fab-1"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "iso_raise_limper",
+   "title": "Raise over the limper",
+   "villain": "Villain D",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BB",
+   "villainPos": "SB",
+   "street": "preflop",
+   "heroHand": [
+    "7h",
+    "3c"
+   ],
+   "board": [],
+   "history": [
+    "Villain D (SB) completes (limps)"
+   ],
+   "potBb": 2.0,
+   "toCallBb": 0.0,
+   "options": [
+    "check_or_fold",
+    "raise_4_5bb"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "check_or_fold",
+    "acceptable": [
+     "check_or_fold"
+    ],
+    "forbidden": [],
+    "why": "Villain D limps 24.3% of the time when first in (n=913) and folds the big blind to opens 14.0% of the time. Raise to 4-5bb with a wide range.",
+    "rule": "Raise 4-5bb with a wide range over his limp; he calls raises too often to fold out."
+   },
+   "driverStats": [
+    {
+     "ref": "villain d.open_limp_when_first_in",
+     "label": "Limps when first in %",
+     "value_pct": 24.3,
+     "n": 913,
+     "status": "graded"
+    },
+    {
+     "ref": "villain d.bb_fold_vs_open",
+     "label": "Folds BB vs open %",
+     "value_pct": 14.0,
+     "n": 393,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "iso_raise_limper",
+    "villain d",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain d-iso-raise-limper-fab-2"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "river_bluff_vs_over_folder",
+   "title": "Bluff the river vs an over-folder",
+   "villain": "Villain D",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "Jh",
+    "Th"
+   ],
+   "board": [
+    "As",
+    "9d",
+    "6c",
+    "2h",
+    "Kd"
+   ],
+   "history": [
+    "Hero (BTN) raises to 2.5bb",
+    "SB folds",
+    "Villain D (BB) calls",
+    "--- FLOP [As 9d 6c]",
+    "Villain D checks",
+    "Hero bets 2.5bb",
+    "Villain D calls",
+    "--- TURN [As 9d 6c 2h]",
+    "Villain D checks",
+    "Hero checks",
+    "--- RIVER [As 9d 6c 2h Kd]",
+    "Villain D checks"
+   ],
+   "potBb": 10.5,
+   "toCallBb": 0.0,
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain D folds to river bets 58.5% of the time versus a ~~42.1% benchmark (n=130). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "driverStats": [
+    {
+     "ref": "villain d.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 58.5,
+     "n": 130,
+     "status": "graded",
+     "benchmark_pct": 42.1,
+     "benchmark_approximate": true
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain d",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain d-river-bluff-vs-over-folder-fab-1"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "river_bluff_vs_over_folder",
+   "title": "Bluff the river vs an over-folder",
+   "villain": "Villain D",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "Qd",
+    "Jd"
+   ],
+   "board": [
+    "8h",
+    "7d",
+    "2c",
+    "Kc",
+    "3s"
+   ],
+   "history": [
+    "Hero (BTN) raises to 2.5bb",
+    "SB folds",
+    "Villain D (BB) calls",
+    "--- FLOP [8h 7d 2c]",
+    "Villain D checks",
+    "Hero checks",
+    "--- TURN [8h 7d 2c Kc]",
+    "Villain D checks",
+    "Hero checks",
+    "--- RIVER [8h 7d 2c Kc 3s]",
+    "Villain D checks"
+   ],
+   "potBb": 5.5,
+   "toCallBb": 0.0,
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain D folds to river bets 58.5% of the time versus a ~~42.1% benchmark (n=130). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "driverStats": [
+    {
+     "ref": "villain d.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 58.5,
+     "n": 130,
+     "status": "graded",
+     "benchmark_pct": 42.1,
+     "benchmark_approximate": true
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain d",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain d-river-bluff-vs-over-folder-fab-2"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "thin_value_vs_caller",
+   "title": "Bet thin for value vs a caller",
+   "villain": "Villain D",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "Ah",
+    "9d"
+   ],
+   "board": [
+    "9c",
+    "Kd",
+    "4s",
+    "2h",
+    "5c"
+   ],
+   "history": [
+    "Hero (BTN) raises to 2.5bb",
+    "SB folds",
+    "Villain D (BB) calls",
+    "--- FLOP [9c Kd 4s]",
+    "Villain D checks",
+    "Hero bets 2.5bb",
+    "Villain D calls",
+    "--- TURN [9c Kd 4s 2h]",
+    "Villain D checks",
+    "Hero checks",
+    "--- RIVER [9c Kd 4s 2h 5c]",
+    "Villain D checks"
+   ],
+   "potBb": 10.5,
+   "toCallBb": 0.0,
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "bet_33pct",
+    "acceptable": [
+     "bet_33pct",
+     "bet_50pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain D shows a pair or worse at 55.0% of showdowns (n=262), so he pays off thin value bets.",
+    "rule": "Bet 33-50% pot with second pair or weak top pair."
+   },
+   "driverStats": [
+    {
+     "ref": "villain d.showdown_weak_hands",
+     "label": "Shows a pair or worse at showdown %",
+     "value_pct": 55.0,
+     "n": 262,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "thin_value_vs_caller",
+    "villain d",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain d-thin-value-vs-caller-fab-1"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "thin_value_vs_caller",
+   "title": "Bet thin for value vs a caller",
+   "villain": "Villain D",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "8h",
+    "8d"
+   ],
+   "board": [
+    "Qc",
+    "6d",
+    "3s",
+    "Jh",
+    "2c"
+   ],
+   "history": [
+    "Hero (BTN) raises to 2.5bb",
+    "SB folds",
+    "Villain D (BB) calls",
+    "--- FLOP [Qc 6d 3s]",
+    "Villain D checks",
+    "Hero bets 2.5bb",
+    "Villain D calls",
+    "--- TURN [Qc 6d 3s Jh]",
+    "Villain D checks",
+    "Hero checks",
+    "--- RIVER [Qc 6d 3s Jh 2c]",
+    "Villain D checks"
+   ],
+   "potBb": 10.5,
+   "toCallBb": 0.0,
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "bet_33pct",
+    "acceptable": [
+     "bet_33pct",
+     "bet_50pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain D shows a pair or worse at 55.0% of showdowns (n=262), so he pays off thin value bets.",
+    "rule": "Bet 33-50% pot with second pair or weak top pair."
+   },
+   "driverStats": [
+    {
+     "ref": "villain d.showdown_weak_hands",
+     "label": "Shows a pair or worse at showdown %",
+     "value_pct": 55.0,
+     "n": 262,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "thin_value_vs_caller",
+    "villain d",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain d-thin-value-vs-caller-fab-2"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "three_bet_bluff_vs_non_folder",
+   "title": "Do not 3-bet bluff a player who will not fold",
+   "villain": "Villain D",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "preflop",
+   "heroHand": [
+    "Ad",
+    "3d"
+   ],
+   "board": [],
+   "history": [
+    "Villain D (BTN) raises to 3bb",
+    "SB folds"
+   ],
+   "potBb": 4.5,
+   "toCallBb": 2.0,
+   "options": [
+    "fold",
+    "call",
+    "3bet"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [
+     "3bet"
+    ],
+    "why": "Villain D folds to a 3-bet only 13.0% of the time (n=115). A bluff 3-bet needs folds, so call or fold instead.",
+    "rule": "Never 3-bet bluff; call playable hands and fold the rest."
+   },
+   "driverStats": [
+    {
+     "ref": "villain d.fold_to_3bet",
+     "label": "Folds to a 3-bet %",
+     "value_pct": 13.0,
+     "n": 115,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "three_bet_bluff_vs_non_folder",
+    "villain d",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain d-three-bet-bluff-vs-non-folder-fab-1"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "three_bet_bluff_vs_non_folder",
+   "title": "Do not 3-bet bluff a player who will not fold",
+   "villain": "Villain D",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "SB",
+   "villainPos": "CO",
+   "street": "preflop",
+   "heroHand": [
+    "6h",
+    "5h"
+   ],
+   "board": [],
+   "history": [
+    "Villain D (CO) raises to 2.5bb",
+    "BTN folds"
+   ],
+   "potBb": 4.0,
+   "toCallBb": 2.0,
+   "options": [
+    "fold",
+    "call",
+    "3bet"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [
+     "3bet"
+    ],
+    "why": "Villain D folds to a 3-bet only 13.0% of the time (n=115). A bluff 3-bet needs folds, so call or fold instead.",
+    "rule": "Never 3-bet bluff; call playable hands and fold the rest."
+   },
+   "driverStats": [
+    {
+     "ref": "villain d.fold_to_3bet",
+     "label": "Folds to a 3-bet %",
+     "value_pct": 13.0,
+     "n": 115,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "three_bet_bluff_vs_non_folder",
+    "villain d",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain d-three-bet-bluff-vs-non-folder-fab-2"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "big_open_defense",
+   "title": "Defend vs an oversized open",
+   "villain": "Villain A",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "preflop",
+   "heroHand": [
+    "9h",
+    "8h"
+   ],
+   "board": [],
+   "history": [
+    "Villain A (BTN) raises to 5bb",
+    "SB folds"
+   ],
+   "potBb": 6.5,
+   "toCallBb": 4.0,
+   "options": [
+    "fold",
+    "call",
+    "3bet_value"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [],
+    "why": "Villain A opens to a median 5.0bb versus 3.5bb for the others (n=158). The bigger price means you need a stronger hand to defend.",
+    "rule": "Tighten the calling range against a 5bb open; 3-bet for value."
+   },
+   "driverStats": [
+    {
+     "ref": "villain a.sizing.open_raise_bb_median",
+     "label": "Median open (bb)",
+     "value": 5.0,
+     "n": 158,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "big_open_defense",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain a-big-open-defense-fab-1"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "big_open_defense",
+   "title": "Defend vs an oversized open",
+   "villain": "Villain A",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BB",
+   "villainPos": "CO",
+   "street": "preflop",
+   "heroHand": [
+    "Kh",
+    "9c"
+   ],
+   "board": [],
+   "history": [
+    "Villain A (CO) raises to 5bb",
+    "BTN folds",
+    "SB folds"
+   ],
+   "potBb": 6.5,
+   "toCallBb": 4.0,
+   "options": [
+    "fold",
+    "call",
+    "3bet_value"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [],
+    "why": "Villain A opens to a median 5.0bb versus 3.5bb for the others (n=158). The bigger price means you need a stronger hand to defend.",
+    "rule": "Tighten the calling range against a 5bb open; 3-bet for value."
+   },
+   "driverStats": [
+    {
+     "ref": "villain a.sizing.open_raise_bb_median",
+     "label": "Median open (bb)",
+     "value": 5.0,
+     "n": 158,
+     "status": "graded"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "big_open_defense",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "graded",
+   "id": "villain a-big-open-defense-fab-2"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "defend_vs_wide_cbet",
+   "title": "Defend vs a wide c-bettor",
+   "villain": "Villain A",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "flop",
+   "heroHand": [
+    "9h",
+    "8h"
+   ],
+   "board": [
+    "Ts",
+    "7d",
+    "2h"
+   ],
+   "history": [
+    "Villain A (BTN) raises to 5bb",
+    "SB folds",
+    "Hero (BB) calls",
+    "--- FLOP [Ts 7d 2h]",
+    "Hero checks",
+    "Villain A bets 5.5bb"
+   ],
+   "potBb": 16.0,
+   "toCallBb": 5.5,
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [],
+    "why": "Villain A c-bets 68.4% of the time (n=136) and folds to c-bets 45.1% (n=82), so his bets include a lot of air. Continue with a piece or a draw.",
+    "rule": "Call with any piece or a draw, raise strong hands; fold pure air."
+   },
+   "driverStats": [
+    {
+     "ref": "villain a.cbet_flop",
+     "label": "Flop c-bet %",
+     "value_pct": 68.4,
+     "n": 136,
+     "status": "graded"
+    },
+    {
+     "ref": "villain a.fold_to_cbet",
+     "label": "Folds to a c-bet %",
+     "value_pct": 45.1,
+     "n": 82,
+     "status": "lean"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "defend_vs_wide_cbet",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "lean",
+   "id": "villain a-defend-vs-wide-cbet-fab-1"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "defend_vs_wide_cbet",
+   "title": "Defend vs a wide c-bettor",
+   "villain": "Villain A",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "flop",
+   "heroHand": [
+    "Jd",
+    "Tc"
+   ],
+   "board": [
+    "Ac",
+    "8s",
+    "3h"
+   ],
+   "history": [
+    "Villain A (BTN) raises to 5bb",
+    "SB folds",
+    "Hero (BB) calls",
+    "--- FLOP [Ac 8s 3h]",
+    "Hero checks",
+    "Villain A bets 5.5bb"
+   ],
+   "potBb": 16.0,
+   "toCallBb": 5.5,
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [],
+    "why": "Villain A c-bets 68.4% of the time (n=136) and folds to c-bets 45.1% (n=82), so his bets include a lot of air. Continue with a piece or a draw.",
+    "rule": "Call with any piece or a draw, raise strong hands; fold pure air."
+   },
+   "driverStats": [
+    {
+     "ref": "villain a.cbet_flop",
+     "label": "Flop c-bet %",
+     "value_pct": 68.4,
+     "n": 136,
+     "status": "graded"
+    },
+    {
+     "ref": "villain a.fold_to_cbet",
+     "label": "Folds to a c-bet %",
+     "value_pct": 45.1,
+     "n": 82,
+     "status": "lean"
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "defend_vs_wide_cbet",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "lean",
+   "id": "villain a-defend-vs-wide-cbet-fab-2"
+  },
+  {
+   "kind": "villain_fabricated",
+   "template": "river_bluff_vs_over_folder",
+   "title": "Bluff the river vs an over-folder",
+   "villain": "Villain A",
+   "tableSize": 4,
+   "effectiveStackBb": 100,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "6h",
+    "5h"
+   ],
+   "board": [
+    "Ks",
+    "9d",
+    "3c",
+    "Jc",
+    "2d"
+   ],
+   "history": [
+    "Hero (BTN) raises to 2.5bb",
+    "SB folds",
+    "Villain A (BB) calls",
+    "--- FLOP [Ks 9d 3c]",
+    "Villain A checks",
+    "Hero checks",
+    "--- TURN [Ks 9d 3c Jc]",
+    "Villain A checks",
+    "Hero checks",
+    "--- RIVER [Ks 9d 3c Jc 2d]",
+    "Villain A checks"
+   ],
+   "potBb": 5.5,
+   "toCallBb": 0.0,
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "baseline": null,
+   "baselineNote": "Fill from solver data for this table size; none is bundled.",
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain A folds to river bets 68.8% of the time versus a 39.8% benchmark (n=48). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "driverStats": [
+    {
+     "ref": "villain a.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 68.8,
+     "n": 48,
+     "status": "lean",
+     "benchmark_pct": 39.8
+    }
+   ],
+   "source": {
+    "type": "fabricated"
+   },
+   "difficulty": 2,
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "lean",
+   "id": "villain a-river-bluff-vs-over-folder-fab-1"
+  },
+  {
+   "kind": "villain_real",
+   "villain": "Villain A",
+   "template": "barrel_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 359.8,
+   "heroPos": "BB",
+   "villainPos": "SB",
+   "street": "turn",
+   "heroHand": [
+    "9h",
+    "9s"
+   ],
+   "board": [
+    "6d",
+    "7c",
+    "8c",
+    "Kh"
+   ],
+   "history": [
+    "Villain A (SB) posts small blind 0.5bb",
+    "Tiger (BB) posts big blind 1bb",
+    "Villain D (CO) raises to 3.5bb",
+    "Villain C (BTN) calls 3.5bb",
+    "Villain A (SB) calls 3bb",
+    "Tiger (BB) calls 2.5bb",
+    "--- FLOP [6d 7c 8c]",
+    "Villain A (SB) checks",
+    "Tiger (BB) bets 10.5bb",
+    "Villain D (CO) folds",
+    "Villain C (BTN) folds",
+    "Villain A (SB) calls 10.5bb",
+    "--- TURN [6d 7c 8c Kh]",
+    "Villain A (SB) checks"
+   ],
+   "potBb": 35,
+   "toCallBb": 0,
+   "whatTigerDid": "check",
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-23",
+    "psHandId": 250000001822
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain a.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 47.7,
+     "n": 88,
+     "status": "lean",
+     "benchmark_pct": 39
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain A folds to turn bets 47.7% of the time versus a 39.0% benchmark (n=88). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "id": "villain a-barrel_vs_over_folder-real-1",
+   "title": "Barrel the turn vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain a",
+    "real"
+   ],
+   "status": "lean",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_real",
+   "villain": "Villain A",
+   "template": "river_bluff_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 292.75,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "river",
+   "heroHand": [
+    "Qd",
+    "Ad"
+   ],
+   "board": [
+    "2s",
+    "3s",
+    "Jc",
+    "6s",
+    "Td"
+   ],
+   "history": [
+    "Villain D (SB) posts small blind 0.5bb",
+    "Tiger (BB) posts big blind 1bb",
+    "Villain B (CO) folds",
+    "Villain A (BTN) raises to 4.5bb",
+    "Villain D (SB) folds",
+    "Tiger (BB) raises to 14bb",
+    "Villain A (BTN) calls 9.5bb",
+    "--- FLOP [2s 3s Jc]",
+    "Tiger (BB) checks",
+    "Villain A (BTN) checks",
+    "--- TURN [2s 3s Jc 6s]",
+    "Tiger (BB) checks",
+    "Villain A (BTN) checks",
+    "--- RIVER [2s 3s Jc 6s Td]"
+   ],
+   "potBb": 28.5,
+   "toCallBb": 0,
+   "whatTigerDid": "check",
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-09",
+    "psHandId": 250000001092
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain a.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 68.8,
+     "n": 48,
+     "status": "lean",
+     "benchmark_pct": 39.8
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain A folds to river bets 68.8% of the time versus a 39.8% benchmark (n=48). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "id": "villain a-river_bluff_vs_over_folder-real-1",
+   "title": "Bluff the river vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain a",
+    "real"
+   ],
+   "status": "lean",
+   "difficulty": 3
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain A",
+   "template": "barrel_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 45,
+   "heroPos": "CO",
+   "villainPos": "BB",
+   "street": "turn",
+   "heroHand": [
+    "Kd",
+    "2c"
+   ],
+   "board": [
+    "5h",
+    "7h",
+    "2h",
+    "8h"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Tiger (CO) raises to 2.5bb",
+    "BTN folds",
+    "SB folds",
+    "Villain A (BB) calls 1.5bb",
+    "--- FLOP [5h 7h 2h]",
+    "Villain A (BB) checks",
+    "Tiger (CO) bets 2.75bb",
+    "Villain A (BB) calls 2.75bb",
+    "--- TURN [5h 7h 2h 8h]",
+    "Villain A (BB) checks"
+   ],
+   "potBb": 11,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain a.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 47.7,
+     "n": 88,
+     "status": "lean",
+     "benchmark_pct": 39
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain A folds to turn bets 47.7% of the time versus a 39.0% benchmark (n=88). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "id": "villain a-barrel_vs_over_folder-fabricated-1",
+   "title": "Barrel the turn vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "lean",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain A",
+   "template": "river_bluff_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 79,
+   "heroPos": "CO",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "9c",
+    "2c"
+   ],
+   "board": [
+    "4s",
+    "3h",
+    "Th",
+    "Kh",
+    "8c"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Tiger (CO) raises to 3.5bb",
+    "BTN folds",
+    "SB folds",
+    "Villain A (BB) calls 2.5bb",
+    "--- FLOP [4s 3h Th]",
+    "Villain A (BB) checks",
+    "Tiger (CO) bets 3.75bb",
+    "Villain A (BB) calls 3.75bb",
+    "--- TURN [4s 3h Th Kh]",
+    "Villain A (BB) checks",
+    "Tiger (CO) checks",
+    "--- RIVER [4s 3h Th Kh 8c]",
+    "Villain A (BB) checks"
+   ],
+   "potBb": 15,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain a.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 68.8,
+     "n": 48,
+     "status": "lean",
+     "benchmark_pct": 39.8
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain A folds to river bets 68.8% of the time versus a 39.8% benchmark (n=48). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "id": "villain a-river_bluff_vs_over_folder-fabricated-1",
+   "title": "Bluff the river vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "lean",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain A",
+   "template": "barrel_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 96,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "turn",
+   "heroHand": [
+    "4s",
+    "8s"
+   ],
+   "board": [
+    "2h",
+    "As",
+    "6h",
+    "Td"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "Tiger (BTN) raises to 2.5bb",
+    "SB folds",
+    "Villain A (BB) calls 1.5bb",
+    "--- FLOP [2h As 6h]",
+    "Villain A (BB) checks",
+    "Tiger (BTN) bets 2.75bb",
+    "Villain A (BB) calls 2.75bb",
+    "--- TURN [2h As 6h Td]",
+    "Villain A (BB) checks"
+   ],
+   "potBb": 11,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain a.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 47.7,
+     "n": 88,
+     "status": "lean",
+     "benchmark_pct": 39
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain A folds to turn bets 47.7% of the time versus a 39.0% benchmark (n=88). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "id": "villain a-barrel_vs_over_folder-fabricated-2",
+   "title": "Barrel the turn vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "lean",
+   "difficulty": 1
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain A",
+   "template": "river_bluff_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 147,
+   "heroPos": "CO",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "8h",
+    "5c"
+   ],
+   "board": [
+    "4h",
+    "4c",
+    "7s",
+    "7c",
+    "2h"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Tiger (CO) raises to 2.5bb",
+    "BTN folds",
+    "SB folds",
+    "Villain A (BB) calls 1.5bb",
+    "--- FLOP [4h 4c 7s]",
+    "Villain A (BB) checks",
+    "Tiger (CO) bets 2.75bb",
+    "Villain A (BB) calls 2.75bb",
+    "--- TURN [4h 4c 7s 7c]",
+    "Villain A (BB) checks",
+    "Tiger (CO) checks",
+    "--- RIVER [4h 4c 7s 7c 2h]",
+    "Villain A (BB) checks"
+   ],
+   "potBb": 11,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain a.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 68.8,
+     "n": 48,
+     "status": "lean",
+     "benchmark_pct": 39.8
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain A folds to river bets 68.8% of the time versus a 39.8% benchmark (n=48). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "id": "villain a-river_bluff_vs_over_folder-fabricated-2",
+   "title": "Bluff the river vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "lean",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain A",
+   "template": "barrel_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 75,
+   "heroPos": "CO",
+   "villainPos": "BB",
+   "street": "turn",
+   "heroHand": [
+    "2d",
+    "Ks"
+   ],
+   "board": [
+    "6d",
+    "As",
+    "7d",
+    "7h"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Tiger (CO) raises to 3.5bb",
+    "BTN folds",
+    "SB folds",
+    "Villain A (BB) calls 2.5bb",
+    "--- FLOP [6d As 7d]",
+    "Villain A (BB) checks",
+    "Tiger (CO) bets 3.75bb",
+    "Villain A (BB) calls 3.75bb",
+    "--- TURN [6d As 7d 7h]",
+    "Villain A (BB) checks"
+   ],
+   "potBb": 15,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain a.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 47.7,
+     "n": 88,
+     "status": "lean",
+     "benchmark_pct": 39
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain A folds to turn bets 47.7% of the time versus a 39.0% benchmark (n=88). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "id": "villain a-barrel_vs_over_folder-fabricated-3",
+   "title": "Barrel the turn vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "lean",
+   "difficulty": 3
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain A",
+   "template": "big_open_defense",
+   "tableSize": 4,
+   "effectiveStackBb": 92,
+   "heroPos": "BTN",
+   "villainPos": "CO",
+   "street": "preflop",
+   "heroHand": [
+    "4d",
+    "Ah"
+   ],
+   "board": [],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Villain A (CO) raises to 5bb"
+   ],
+   "potBb": 6.5,
+   "toCallBb": 5,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "fold",
+    "call",
+    "3bet_value"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain a.sizing.open_raise_bb_median",
+     "label": "Median open (bb)",
+     "value": 5,
+     "n": 158,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [],
+    "why": "Villain A opens to a median 5.0bb versus 3.5bb for the others (n=158). The bigger price means you need a stronger hand to defend.",
+    "rule": "Tighten the calling range against a 5bb open; 3-bet for value."
+   },
+   "id": "villain a-big_open_defense-fabricated-1",
+   "title": "Defend vs an oversized open",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "big_open_defense",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain A",
+   "template": "defend_vs_wide_cbet",
+   "tableSize": 4,
+   "effectiveStackBb": 109,
+   "heroPos": "BB",
+   "villainPos": "CO",
+   "street": "flop",
+   "heroHand": [
+    "3h",
+    "9s"
+   ],
+   "board": [
+    "Th",
+    "3c",
+    "Tc"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Villain A (CO) raises to 3bb",
+    "BTN folds",
+    "SB folds",
+    "Tiger (BB) calls 2bb",
+    "--- FLOP [Th 3c Tc]",
+    "Tiger (BB) checks",
+    "Villain A (CO) bets 4.55bb"
+   ],
+   "potBb": 11.05,
+   "toCallBb": 4.55,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain a.cbet_flop",
+     "label": "Flop c-bet %",
+     "value_pct": 68.4,
+     "n": 136,
+     "status": "graded"
+    },
+    {
+     "ref": "villain a.fold_to_cbet",
+     "label": "Folds to a c-bet %",
+     "value_pct": 45.1,
+     "n": 82,
+     "status": "lean"
+    }
+   ],
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [],
+    "why": "Villain A c-bets 68.4% of the time (n=136) and folds to c-bets 45.1% (n=82), so his bets include a lot of air. Continue with a piece or a draw.",
+    "rule": "Call with any piece or a draw, raise strong hands; fold pure air."
+   },
+   "id": "villain a-defend_vs_wide_cbet-fabricated-1",
+   "title": "Defend vs a wide c-bettor",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "defend_vs_wide_cbet",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "lean",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain A",
+   "template": "river_bluff_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 71,
+   "heroPos": "CO",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "6c",
+    "Jc"
+   ],
+   "board": [
+    "2c",
+    "Qs",
+    "Td",
+    "4c",
+    "4d"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Tiger (CO) raises to 3.5bb",
+    "BTN folds",
+    "SB folds",
+    "Villain A (BB) calls 2.5bb",
+    "--- FLOP [2c Qs Td]",
+    "Villain A (BB) checks",
+    "Tiger (CO) bets 3.75bb",
+    "Villain A (BB) calls 3.75bb",
+    "--- TURN [2c Qs Td 4c]",
+    "Villain A (BB) checks",
+    "Tiger (CO) checks",
+    "--- RIVER [2c Qs Td 4c 4d]",
+    "Villain A (BB) checks"
+   ],
+   "potBb": 15,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain a.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 68.8,
+     "n": 48,
+     "status": "lean",
+     "benchmark_pct": 39.8
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain A folds to river bets 68.8% of the time versus a 39.8% benchmark (n=48). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "id": "villain a-river_bluff_vs_over_folder-fabricated-3",
+   "title": "Bluff the river vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "lean",
+   "difficulty": 1
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain A",
+   "template": "barrel_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 122,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "turn",
+   "heroHand": [
+    "5s",
+    "9d"
+   ],
+   "board": [
+    "3s",
+    "As",
+    "8h",
+    "9s"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "Tiger (BTN) raises to 3.5bb",
+    "SB folds",
+    "Villain A (BB) calls 2.5bb",
+    "--- FLOP [3s As 8h]",
+    "Villain A (BB) checks",
+    "Tiger (BTN) bets 3.75bb",
+    "Villain A (BB) calls 3.75bb",
+    "--- TURN [3s As 8h 9s]",
+    "Villain A (BB) checks"
+   ],
+   "potBb": 15,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain a.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 47.7,
+     "n": 88,
+     "status": "lean",
+     "benchmark_pct": 39
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain A folds to turn bets 47.7% of the time versus a 39.0% benchmark (n=88). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "id": "villain a-barrel_vs_over_folder-fabricated-4",
+   "title": "Barrel the turn vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "lean",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain A",
+   "template": "big_open_defense",
+   "tableSize": 4,
+   "effectiveStackBb": 139,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "preflop",
+   "heroHand": [
+    "Jd",
+    "7h"
+   ],
+   "board": [],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "Villain A (BTN) raises to 5bb",
+    "SB folds"
+   ],
+   "potBb": 6.5,
+   "toCallBb": 4,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "fold",
+    "call",
+    "3bet_value"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain a.sizing.open_raise_bb_median",
+     "label": "Median open (bb)",
+     "value": 5,
+     "n": 158,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [],
+    "why": "Villain A opens to a median 5.0bb versus 3.5bb for the others (n=158). The bigger price means you need a stronger hand to defend.",
+    "rule": "Tighten the calling range against a 5bb open; 3-bet for value."
+   },
+   "id": "villain a-big_open_defense-fabricated-2",
+   "title": "Defend vs an oversized open",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "big_open_defense",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 3
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain A",
+   "template": "defend_vs_wide_cbet",
+   "tableSize": 4,
+   "effectiveStackBb": 50,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "flop",
+   "heroHand": [
+    "4s",
+    "Js"
+   ],
+   "board": [
+    "8s",
+    "3d",
+    "2h"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "Villain A (BTN) raises to 3bb",
+    "SB folds",
+    "Tiger (BB) calls 2bb",
+    "--- FLOP [8s 3d 2h]",
+    "Tiger (BB) checks",
+    "Villain A (BTN) bets 3.25bb"
+   ],
+   "potBb": 9.75,
+   "toCallBb": 3.25,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain a.cbet_flop",
+     "label": "Flop c-bet %",
+     "value_pct": 68.4,
+     "n": 136,
+     "status": "graded"
+    },
+    {
+     "ref": "villain a.fold_to_cbet",
+     "label": "Folds to a c-bet %",
+     "value_pct": 45.1,
+     "n": 82,
+     "status": "lean"
+    }
+   ],
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [],
+    "why": "Villain A c-bets 68.4% of the time (n=136) and folds to c-bets 45.1% (n=82), so his bets include a lot of air. Continue with a piece or a draw.",
+    "rule": "Call with any piece or a draw, raise strong hands; fold pure air."
+   },
+   "id": "villain a-defend_vs_wide_cbet-fabricated-2",
+   "title": "Defend vs a wide c-bettor",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "defend_vs_wide_cbet",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "lean",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain A",
+   "template": "river_bluff_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 67,
+   "heroPos": "CO",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "Qh",
+    "7h"
+   ],
+   "board": [
+    "Td",
+    "Jc",
+    "8d",
+    "4c",
+    "8c"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Tiger (CO) raises to 3.5bb",
+    "BTN folds",
+    "SB folds",
+    "Villain A (BB) calls 2.5bb",
+    "--- FLOP [Td Jc 8d]",
+    "Villain A (BB) checks",
+    "Tiger (CO) bets 3.75bb",
+    "Villain A (BB) calls 3.75bb",
+    "--- TURN [Td Jc 8d 4c]",
+    "Villain A (BB) checks",
+    "Tiger (CO) checks",
+    "--- RIVER [Td Jc 8d 4c 8c]",
+    "Villain A (BB) checks"
+   ],
+   "potBb": 15,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain a.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 68.8,
+     "n": 48,
+     "status": "lean",
+     "benchmark_pct": 39.8
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain A folds to river bets 68.8% of the time versus a 39.8% benchmark (n=48). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "id": "villain a-river_bluff_vs_over_folder-fabricated-4",
+   "title": "Bluff the river vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "lean",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain A",
+   "template": "barrel_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 101,
+   "heroPos": "CO",
+   "villainPos": "BB",
+   "street": "turn",
+   "heroHand": [
+    "Js",
+    "4h"
+   ],
+   "board": [
+    "Tc",
+    "Ks",
+    "7s",
+    "Qd"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Tiger (CO) raises to 3bb",
+    "BTN folds",
+    "SB folds",
+    "Villain A (BB) calls 2bb",
+    "--- FLOP [Tc Ks 7s]",
+    "Villain A (BB) checks",
+    "Tiger (CO) bets 3.25bb",
+    "Villain A (BB) calls 3.25bb",
+    "--- TURN [Tc Ks 7s Qd]",
+    "Villain A (BB) checks"
+   ],
+   "potBb": 13,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain a.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 47.7,
+     "n": 88,
+     "status": "lean",
+     "benchmark_pct": 39
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain A folds to turn bets 47.7% of the time versus a 39.0% benchmark (n=88). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "id": "villain a-barrel_vs_over_folder-fabricated-5",
+   "title": "Barrel the turn vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "lean",
+   "difficulty": 1
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain A",
+   "template": "big_open_defense",
+   "tableSize": 4,
+   "effectiveStackBb": 118,
+   "heroPos": "BTN",
+   "villainPos": "CO",
+   "street": "preflop",
+   "heroHand": [
+    "6s",
+    "7h"
+   ],
+   "board": [],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Villain A (CO) raises to 5bb"
+   ],
+   "potBb": 6.5,
+   "toCallBb": 5,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "fold",
+    "call",
+    "3bet_value"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain a.sizing.open_raise_bb_median",
+     "label": "Median open (bb)",
+     "value": 5,
+     "n": 158,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [],
+    "why": "Villain A opens to a median 5.0bb versus 3.5bb for the others (n=158). The bigger price means you need a stronger hand to defend.",
+    "rule": "Tighten the calling range against a 5bb open; 3-bet for value."
+   },
+   "id": "villain a-big_open_defense-fabricated-3",
+   "title": "Defend vs an oversized open",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "big_open_defense",
+    "villain a",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_real",
+   "villain": "Villain B",
+   "template": "barrel_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 368,
+   "heroPos": "BB",
+   "villainPos": "CO",
+   "street": "turn",
+   "heroHand": [
+    "Js",
+    "Ah"
+   ],
+   "board": [
+    "3s",
+    "3h",
+    "Qd",
+    "9c"
+   ],
+   "history": [
+    "Villain A (SB) posts small blind 0.5bb",
+    "Tiger (BB) posts big blind 1bb",
+    "Villain B (CO) raises to 3.5bb",
+    "Villain D (BTN) folds",
+    "Villain A (SB) calls 3bb",
+    "Tiger (BB) raises to 14bb",
+    "Villain B (CO) calls 10.5bb",
+    "Villain A (SB) calls 10.5bb",
+    "--- FLOP [3s 3h Qd]",
+    "Villain A (SB) checks",
+    "Tiger (BB) bets 21bb",
+    "Villain B (CO) calls 21bb",
+    "Villain A (SB) folds",
+    "--- TURN [3s 3h Qd 9c]"
+   ],
+   "potBb": 84,
+   "toCallBb": 0,
+   "whatTigerDid": "check",
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-23",
+    "psHandId": 250000001861
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain b.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 50.2,
+     "n": 233,
+     "status": "graded",
+     "benchmark_pct": 37.8,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain B folds to turn bets 50.2% of the time versus a ~37.8% benchmark (n=233). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "id": "villain b-barrel_vs_over_folder-real-1",
+   "title": "Barrel the turn vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain b",
+    "real"
+   ],
+   "status": "graded",
+   "difficulty": 3
+  },
+  {
+   "kind": "villain_real",
+   "villain": "Villain B",
+   "template": "defend_vs_wide_cbet",
+   "tableSize": 4,
+   "effectiveStackBb": 68.5,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "flop",
+   "heroHand": [
+    "Kd",
+    "Kh"
+   ],
+   "board": [
+    "Ts",
+    "6s",
+    "3d"
+   ],
+   "history": [
+    "Villain D (SB) posts small blind 0.5bb",
+    "Villain B (BB) posts big blind 1bb",
+    "Villain C (CO) folds",
+    "Tiger (BTN) calls 1bb",
+    "Villain D (SB) folds",
+    "Villain B (BB) raises to 3.5bb",
+    "Tiger (BTN) calls 2.5bb",
+    "--- FLOP [Ts 6s 3d]",
+    "Villain B (BB) bets 7.5bb"
+   ],
+   "potBb": 15,
+   "toCallBb": 7.5,
+   "whatTigerDid": "call",
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-06",
+    "psHandId": 250000000560
+   },
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain b.cbet_flop",
+     "label": "Flop c-bet %",
+     "value_pct": 61.2,
+     "n": 484,
+     "status": "graded"
+    },
+    {
+     "ref": "villain b.fold_to_cbet",
+     "label": "Folds to a c-bet %",
+     "value_pct": 51.3,
+     "n": 195,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [],
+    "why": "Villain B c-bets 61.2% of the time (n=484) and folds to c-bets 51.3% (n=195), so his bets include a lot of air. Continue with a piece or a draw.",
+    "rule": "Call with any piece or a draw, raise strong hands; fold pure air."
+   },
+   "id": "villain b-defend_vs_wide_cbet-real-1",
+   "title": "Defend vs a wide c-bettor",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "defend_vs_wide_cbet",
+    "villain b",
+    "real"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_real",
+   "villain": "Villain B",
+   "template": "river_bluff_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 270.25,
+   "heroPos": "SB",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "Qh",
+    "As"
+   ],
+   "board": [
+    "9h",
+    "2h",
+    "5s",
+    "9s",
+    "4c"
+   ],
+   "history": [
+    "Tiger (SB) posts small blind 0.5bb",
+    "Villain B (BB) posts big blind 1bb",
+    "Villain A (CO) raises to 4.5bb",
+    "Villain D (BTN) calls 4.5bb",
+    "Tiger (SB) calls 4bb",
+    "Villain B (BB) raises to 23.5bb",
+    "Villain A (CO) folds",
+    "Villain D (BTN) folds",
+    "Tiger (SB) calls 19bb",
+    "--- FLOP [9h 2h 5s]",
+    "Tiger (SB) checks",
+    "Villain B (BB) checks",
+    "--- TURN [9h 2h 5s 9s]",
+    "Tiger (SB) bets 28bb",
+    "Villain B (BB) calls 28bb",
+    "--- RIVER [9h 2h 5s 9s 4c]"
+   ],
+   "potBb": 112,
+   "toCallBb": 0,
+   "whatTigerDid": "check",
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-09",
+    "psHandId": 250000001105
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain b.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 66.7,
+     "n": 147,
+     "status": "graded",
+     "benchmark_pct": 44.4,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain B folds to river bets 66.7% of the time versus a ~44.4% benchmark (n=147). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "id": "villain b-river_bluff_vs_over_folder-real-1",
+   "title": "Bluff the river vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain b",
+    "real"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_real",
+   "villain": "Villain B",
+   "template": "barrel_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 300,
+   "heroPos": "CO",
+   "villainPos": "BTN",
+   "street": "turn",
+   "heroHand": [
+    "2s",
+    "2h"
+   ],
+   "board": [
+    "4s",
+    "9d",
+    "Jh",
+    "7d"
+   ],
+   "history": [
+    "Villain D (SB) posts small blind 0.5bb",
+    "Villain C (BB) posts big blind 1bb",
+    "Tiger (CO) raises to 3.5bb",
+    "Villain B (BTN) calls 3.5bb",
+    "Villain D (SB) folds",
+    "Villain C (BB) folds",
+    "--- FLOP [4s 9d Jh]",
+    "Tiger (CO) bets 4.25bb",
+    "Villain B (BTN) calls 4.25bb",
+    "--- TURN [4s 9d Jh 7d]"
+   ],
+   "potBb": 17,
+   "toCallBb": 0,
+   "whatTigerDid": "check",
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-23",
+    "psHandId": 250000001883
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain b.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 50.2,
+     "n": 233,
+     "status": "graded",
+     "benchmark_pct": 37.8,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain B folds to turn bets 50.2% of the time versus a ~37.8% benchmark (n=233). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "id": "villain b-barrel_vs_over_folder-real-2",
+   "title": "Barrel the turn vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain b",
+    "real"
+   ],
+   "status": "graded",
+   "difficulty": 1
+  },
+  {
+   "kind": "villain_real",
+   "villain": "Villain B",
+   "template": "river_bluff_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 198.85,
+   "heroPos": "SB",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "Js",
+    "Ac"
+   ],
+   "board": [
+    "Qc",
+    "8d",
+    "6d",
+    "7d",
+    "7h"
+   ],
+   "history": [
+    "Tiger (SB) posts small blind 0.5bb",
+    "Villain B (BB) posts big blind 1bb",
+    "Villain A (CO) folds",
+    "Villain D (BTN) folds",
+    "Tiger (SB) raises to 3bb",
+    "Villain B (BB) raises to 9bb",
+    "Tiger (SB) calls 6bb",
+    "--- FLOP [Qc 8d 6d]",
+    "Tiger (SB) checks",
+    "Villain B (BB) checks",
+    "--- TURN [Qc 8d 6d 7d]",
+    "Tiger (SB) bets 9bb",
+    "Villain B (BB) calls 9bb",
+    "--- RIVER [Qc 8d 6d 7d 7h]"
+   ],
+   "potBb": 36,
+   "toCallBb": 0,
+   "whatTigerDid": "check",
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-09",
+    "psHandId": 250000001141
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain b.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 66.7,
+     "n": 147,
+     "status": "graded",
+     "benchmark_pct": 44.4,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain B folds to river bets 66.7% of the time versus a ~44.4% benchmark (n=147). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "id": "villain b-river_bluff_vs_over_folder-real-2",
+   "title": "Bluff the river vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain b",
+    "real"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain B",
+   "template": "defend_vs_wide_cbet",
+   "tableSize": 4,
+   "effectiveStackBb": 45,
+   "heroPos": "BB",
+   "villainPos": "CO",
+   "street": "flop",
+   "heroHand": [
+    "Kd",
+    "2c"
+   ],
+   "board": [
+    "5h",
+    "7h",
+    "2h"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Villain B (CO) raises to 2.5bb",
+    "BTN folds",
+    "SB folds",
+    "Tiger (BB) calls 1.5bb",
+    "--- FLOP [5h 7h 2h]",
+    "Tiger (BB) checks",
+    "Villain B (CO) bets 3.85bb"
+   ],
+   "potBb": 9.35,
+   "toCallBb": 3.85,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain b.cbet_flop",
+     "label": "Flop c-bet %",
+     "value_pct": 61.2,
+     "n": 484,
+     "status": "graded"
+    },
+    {
+     "ref": "villain b.fold_to_cbet",
+     "label": "Folds to a c-bet %",
+     "value_pct": 51.3,
+     "n": 195,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [],
+    "why": "Villain B c-bets 61.2% of the time (n=484) and folds to c-bets 51.3% (n=195), so his bets include a lot of air. Continue with a piece or a draw.",
+    "rule": "Call with any piece or a draw, raise strong hands; fold pure air."
+   },
+   "id": "villain b-defend_vs_wide_cbet-fabricated-1",
+   "title": "Defend vs a wide c-bettor",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "defend_vs_wide_cbet",
+    "villain b",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 3
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain B",
+   "template": "defend_vs_wide_cbet",
+   "tableSize": 4,
+   "effectiveStackBb": 62,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "flop",
+   "heroHand": [
+    "3s",
+    "Jd"
+   ],
+   "board": [
+    "3d",
+    "As",
+    "Ad"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "Villain B (BTN) raises to 3bb",
+    "SB folds",
+    "Tiger (BB) calls 2bb",
+    "--- FLOP [3d As Ad]",
+    "Tiger (BB) checks",
+    "Villain B (BTN) bets 3.25bb"
+   ],
+   "potBb": 9.75,
+   "toCallBb": 3.25,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain b.cbet_flop",
+     "label": "Flop c-bet %",
+     "value_pct": 61.2,
+     "n": 484,
+     "status": "graded"
+    },
+    {
+     "ref": "villain b.fold_to_cbet",
+     "label": "Folds to a c-bet %",
+     "value_pct": 51.3,
+     "n": 195,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [],
+    "why": "Villain B c-bets 61.2% of the time (n=484) and folds to c-bets 51.3% (n=195), so his bets include a lot of air. Continue with a piece or a draw.",
+    "rule": "Call with any piece or a draw, raise strong hands; fold pure air."
+   },
+   "id": "villain b-defend_vs_wide_cbet-fabricated-2",
+   "title": "Defend vs a wide c-bettor",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "defend_vs_wide_cbet",
+    "villain b",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain B",
+   "template": "river_bluff_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 79,
+   "heroPos": "CO",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "9c",
+    "2c"
+   ],
+   "board": [
+    "4s",
+    "3h",
+    "Th",
+    "Kh",
+    "8c"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Tiger (CO) raises to 3.5bb",
+    "BTN folds",
+    "SB folds",
+    "Villain B (BB) calls 2.5bb",
+    "--- FLOP [4s 3h Th]",
+    "Villain B (BB) checks",
+    "Tiger (CO) bets 3.75bb",
+    "Villain B (BB) calls 3.75bb",
+    "--- TURN [4s 3h Th Kh]",
+    "Villain B (BB) checks",
+    "Tiger (CO) checks",
+    "--- RIVER [4s 3h Th Kh 8c]",
+    "Villain B (BB) checks"
+   ],
+   "potBb": 15,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain b.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 66.7,
+     "n": 147,
+     "status": "graded",
+     "benchmark_pct": 44.4,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain B folds to river bets 66.7% of the time versus a ~44.4% benchmark (n=147). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "id": "villain b-river_bluff_vs_over_folder-fabricated-1",
+   "title": "Bluff the river vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain b",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain B",
+   "template": "barrel_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 96,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "turn",
+   "heroHand": [
+    "4s",
+    "8s"
+   ],
+   "board": [
+    "2h",
+    "As",
+    "6h",
+    "Td"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "Tiger (BTN) raises to 2.5bb",
+    "SB folds",
+    "Villain B (BB) calls 1.5bb",
+    "--- FLOP [2h As 6h]",
+    "Villain B (BB) checks",
+    "Tiger (BTN) bets 2.75bb",
+    "Villain B (BB) calls 2.75bb",
+    "--- TURN [2h As 6h Td]",
+    "Villain B (BB) checks"
+   ],
+   "potBb": 11,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain b.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 50.2,
+     "n": 233,
+     "status": "graded",
+     "benchmark_pct": 37.8,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain B folds to turn bets 50.2% of the time versus a ~37.8% benchmark (n=233). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "id": "villain b-barrel_vs_over_folder-fabricated-1",
+   "title": "Barrel the turn vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain b",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 1
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain B",
+   "template": "defend_vs_wide_cbet",
+   "tableSize": 4,
+   "effectiveStackBb": 113,
+   "heroPos": "BB",
+   "villainPos": "CO",
+   "street": "flop",
+   "heroHand": [
+    "8s",
+    "2c"
+   ],
+   "board": [
+    "2h",
+    "5h",
+    "Th"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Villain B (CO) raises to 3bb",
+    "BTN folds",
+    "SB folds",
+    "Tiger (BB) calls 2bb",
+    "--- FLOP [2h 5h Th]",
+    "Tiger (BB) checks",
+    "Villain B (CO) bets 4.55bb"
+   ],
+   "potBb": 11.05,
+   "toCallBb": 4.55,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain b.cbet_flop",
+     "label": "Flop c-bet %",
+     "value_pct": 61.2,
+     "n": 484,
+     "status": "graded"
+    },
+    {
+     "ref": "villain b.fold_to_cbet",
+     "label": "Folds to a c-bet %",
+     "value_pct": 51.3,
+     "n": 195,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call"
+    ],
+    "forbidden": [],
+    "why": "Villain B c-bets 61.2% of the time (n=484) and folds to c-bets 51.3% (n=195), so his bets include a lot of air. Continue with a piece or a draw.",
+    "rule": "Call with any piece or a draw, raise strong hands; fold pure air."
+   },
+   "id": "villain b-defend_vs_wide_cbet-fabricated-3",
+   "title": "Defend vs a wide c-bettor",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "defend_vs_wide_cbet",
+    "villain b",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain B",
+   "template": "river_bluff_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 147,
+   "heroPos": "CO",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "8h",
+    "5c"
+   ],
+   "board": [
+    "4h",
+    "4c",
+    "7s",
+    "7c",
+    "2h"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Tiger (CO) raises to 2.5bb",
+    "BTN folds",
+    "SB folds",
+    "Villain B (BB) calls 1.5bb",
+    "--- FLOP [4h 4c 7s]",
+    "Villain B (BB) checks",
+    "Tiger (CO) bets 2.75bb",
+    "Villain B (BB) calls 2.75bb",
+    "--- TURN [4h 4c 7s 7c]",
+    "Villain B (BB) checks",
+    "Tiger (CO) checks",
+    "--- RIVER [4h 4c 7s 7c 2h]",
+    "Villain B (BB) checks"
+   ],
+   "potBb": 11,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain b.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 66.7,
+     "n": 147,
+     "status": "graded",
+     "benchmark_pct": 44.4,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain B folds to river bets 66.7% of the time versus a ~44.4% benchmark (n=147). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "id": "villain b-river_bluff_vs_over_folder-fabricated-2",
+   "title": "Bluff the river vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain b",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 3
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain B",
+   "template": "barrel_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 75,
+   "heroPos": "CO",
+   "villainPos": "BB",
+   "street": "turn",
+   "heroHand": [
+    "2d",
+    "Ks"
+   ],
+   "board": [
+    "6d",
+    "As",
+    "7d",
+    "7h"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Tiger (CO) raises to 3.5bb",
+    "BTN folds",
+    "SB folds",
+    "Villain B (BB) calls 2.5bb",
+    "--- FLOP [6d As 7d]",
+    "Villain B (BB) checks",
+    "Tiger (CO) bets 3.75bb",
+    "Villain B (BB) calls 3.75bb",
+    "--- TURN [6d As 7d 7h]",
+    "Villain B (BB) checks"
+   ],
+   "potBb": 15,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain b.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 50.2,
+     "n": 233,
+     "status": "graded",
+     "benchmark_pct": 37.8,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain B folds to turn bets 50.2% of the time versus a ~37.8% benchmark (n=233). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "id": "villain b-barrel_vs_over_folder-fabricated-2",
+   "title": "Barrel the turn vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain b",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain B",
+   "template": "defend_vs_wide_3bettor",
+   "tableSize": 4,
+   "effectiveStackBb": 92,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "preflop",
+   "heroHand": [
+    "4d",
+    "Ah"
+   ],
+   "board": [],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "Tiger (BTN) raises to 2.5bb",
+    "SB folds",
+    "Villain B (BB) raises to 8bb"
+   ],
+   "potBb": 11,
+   "toCallBb": 5.5,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "fold",
+    "call",
+    "4bet"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain b.three_bet",
+     "label": "Overall 3-bet %",
+     "value_pct": 25.8,
+     "n": 779,
+     "status": "graded"
+    },
+    {
+     "ref": "villain b.bb_3bet_vs_open",
+     "label": "BB 3-bet vs open %",
+     "value_pct": 28.8,
+     "n": 347,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [],
+    "why": "Villain B 3-bets 25.8% of the time (n=779), so his 3-bet range is wide. Defend more hands in position and keep 4-bets for value.",
+    "rule": "Call wider in position with suited and playable hands; 4-bet only for value; fold weak offsuit hands."
+   },
+   "id": "villain b-defend_vs_wide_3bettor-fabricated-1",
+   "title": "Defend vs a wide 3-bettor",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "defend_vs_wide_3bettor",
+    "villain b",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_real",
+   "villain": "Villain C",
+   "template": "thin_value_vs_caller",
+   "tableSize": 4,
+   "effectiveStackBb": 280,
+   "heroPos": "BB",
+   "villainPos": "SB",
+   "street": "river",
+   "heroHand": [
+    "Qs",
+    "8c"
+   ],
+   "board": [
+    "3c",
+    "3s",
+    "Td",
+    "Kh",
+    "Qd"
+   ],
+   "history": [
+    "Villain C (SB) posts small blind 0.5bb",
+    "Tiger (BB) posts big blind 1bb",
+    "Villain D (CO) folds",
+    "Villain B (BTN) folds",
+    "Villain C (SB) raises to 3bb",
+    "Tiger (BB) calls 2bb",
+    "--- FLOP [3c 3s Td]",
+    "Villain C (SB) checks",
+    "Tiger (BB) checks",
+    "--- TURN [3c 3s Td Kh]",
+    "Villain C (SB) checks",
+    "Tiger (BB) checks",
+    "--- RIVER [3c 3s Td Kh Qd]",
+    "Villain C (SB) checks"
+   ],
+   "potBb": 6,
+   "toCallBb": 0,
+   "whatTigerDid": "bet_50pct",
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-27",
+    "psHandId": 250000002017
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain c.showdown_weak_hands",
+     "label": "Shows a pair or worse at showdown %",
+     "value_pct": 52.9,
+     "n": 155,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "bet_33pct",
+    "acceptable": [
+     "bet_33pct",
+     "bet_50pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C shows a pair or worse at 52.9% of showdowns (n=155), so he pays off thin value bets.",
+    "rule": "Bet 33-50% pot with second pair or weak top pair."
+   },
+   "id": "villain c-thin_value_vs_caller-real-1",
+   "title": "Bet thin for value vs a caller",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "thin_value_vs_caller",
+    "villain c",
+    "real"
+   ],
+   "status": "graded",
+   "difficulty": 1
+  },
+  {
+   "kind": "villain_real",
+   "villain": "Villain C",
+   "template": "river_bluff_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 588.72,
+   "heroPos": "BB",
+   "villainPos": "SB",
+   "street": "river",
+   "heroHand": [
+    "5h",
+    "9d"
+   ],
+   "board": [
+    "4h",
+    "4d",
+    "7h",
+    "8s",
+    "Ad"
+   ],
+   "history": [
+    "Villain C (SB) posts small blind 0.5bb",
+    "Tiger (BB) posts big blind 1bb",
+    "Villain D (CO) folds",
+    "Villain B (BTN) folds",
+    "Villain C (SB) calls 0.5bb",
+    "Tiger (BB) checks",
+    "--- FLOP [4h 4d 7h]",
+    "Villain C (SB) checks",
+    "Tiger (BB) checks",
+    "--- TURN [4h 4d 7h 8s]",
+    "Villain C (SB) checks",
+    "Tiger (BB) checks",
+    "--- RIVER [4h 4d 7h 8s Ad]",
+    "Villain C (SB) checks"
+   ],
+   "potBb": 2,
+   "toCallBb": 0,
+   "whatTigerDid": "check",
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-27",
+    "psHandId": 250000002114
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain c.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 68.3,
+     "n": 82,
+     "status": "lean",
+     "benchmark_pct": 44.8,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C folds to river bets 68.3% of the time versus a ~44.8% benchmark (n=82). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "id": "villain c-river_bluff_vs_over_folder-real-1",
+   "title": "Bluff the river vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain c",
+    "real"
+   ],
+   "status": "lean",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_real",
+   "villain": "Villain C",
+   "template": "river_bluff_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 678.86,
+   "heroPos": "SB",
+   "villainPos": "BTN",
+   "street": "river",
+   "heroHand": [
+    "Ah",
+    "Kc"
+   ],
+   "board": [
+    "3d",
+    "Qc",
+    "7d",
+    "Qd",
+    "8s"
+   ],
+   "history": [
+    "Tiger (SB) posts small blind 0.5bb",
+    "Villain D (BB) posts big blind 1bb",
+    "Villain B (CO) raises to 4.5bb",
+    "Villain C (BTN) raises to 15bb",
+    "Tiger (SB) raises to 50.5bb",
+    "Villain D (BB) folds",
+    "Villain B (CO) folds",
+    "Villain C (BTN) calls 35.5bb",
+    "--- FLOP [3d Qc 7d]",
+    "Tiger (SB) checks",
+    "Villain C (BTN) checks",
+    "--- TURN [3d Qc 7d Qd]",
+    "Tiger (SB) bets 53.25bb",
+    "Villain C (BTN) calls 53.25bb",
+    "--- RIVER [3d Qc 7d Qd 8s]"
+   ],
+   "potBb": 213,
+   "toCallBb": 0,
+   "whatTigerDid": "check",
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-27",
+    "psHandId": 250000002195
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain c.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 68.3,
+     "n": 82,
+     "status": "lean",
+     "benchmark_pct": 44.8,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C folds to river bets 68.3% of the time versus a ~44.8% benchmark (n=82). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "id": "villain c-river_bluff_vs_over_folder-real-2",
+   "title": "Bluff the river vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain c",
+    "real"
+   ],
+   "status": "lean",
+   "difficulty": 3
+  },
+  {
+   "kind": "villain_real",
+   "villain": "Villain C",
+   "template": "thin_value_vs_caller",
+   "tableSize": 4,
+   "effectiveStackBb": 156.02,
+   "heroPos": "SB",
+   "villainPos": "CO",
+   "street": "river",
+   "heroHand": [
+    "5c",
+    "Qc"
+   ],
+   "board": [
+    "4s",
+    "Qh",
+    "7c",
+    "9d",
+    "Td"
+   ],
+   "history": [
+    "Tiger (SB) posts small blind 0.5bb",
+    "Villain B (BB) posts big blind 1bb",
+    "Villain C (CO) raises to 12.24bb",
+    "Villain D (BTN) folds",
+    "Tiger (SB) calls 11.74bb",
+    "Villain B (BB) folds",
+    "--- FLOP [4s Qh 7c]",
+    "Tiger (SB) bets 12.74bb",
+    "Villain C (CO) calls 12.74bb",
+    "--- TURN [4s Qh 7c 9d]",
+    "Tiger (SB) checks",
+    "Villain C (CO) checks",
+    "--- RIVER [4s Qh 7c 9d Td]"
+   ],
+   "potBb": 50.96,
+   "toCallBb": 0,
+   "whatTigerDid": "check",
+   "source": {
+    "type": "hand_history",
+    "file": "2026-11-05",
+    "psHandId": 250000002382
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain c.showdown_weak_hands",
+     "label": "Shows a pair or worse at showdown %",
+     "value_pct": 52.9,
+     "n": 155,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "bet_33pct",
+    "acceptable": [
+     "bet_33pct",
+     "bet_50pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C shows a pair or worse at 52.9% of showdowns (n=155), so he pays off thin value bets.",
+    "rule": "Bet 33-50% pot with second pair or weak top pair."
+   },
+   "id": "villain c-thin_value_vs_caller-real-2",
+   "title": "Bet thin for value vs a caller",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "thin_value_vs_caller",
+    "villain c",
+    "real"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_real",
+   "villain": "Villain C",
+   "template": "river_bluff_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 742.69,
+   "heroPos": "BB",
+   "villainPos": "SB",
+   "street": "river",
+   "heroHand": [
+    "7c",
+    "Jd"
+   ],
+   "board": [
+    "5c",
+    "4c",
+    "9c",
+    "Ah",
+    "Qh"
+   ],
+   "history": [
+    "Villain C (SB) posts small blind 0.5bb",
+    "Tiger (BB) posts big blind 1bb",
+    "Villain D (CO) folds",
+    "Villain B (BTN) folds",
+    "Villain C (SB) calls 0.5bb",
+    "Tiger (BB) checks",
+    "--- FLOP [5c 4c 9c]",
+    "Villain C (SB) checks",
+    "Tiger (BB) checks",
+    "--- TURN [5c 4c 9c Ah]",
+    "Villain C (SB) checks",
+    "Tiger (BB) bets 2bb",
+    "Villain C (SB) calls 2bb",
+    "--- RIVER [5c 4c 9c Ah Qh]",
+    "Villain C (SB) checks"
+   ],
+   "potBb": 6,
+   "toCallBb": 0,
+   "whatTigerDid": "check",
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-27",
+    "psHandId": 250000002226
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain c.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 68.3,
+     "n": 82,
+     "status": "lean",
+     "benchmark_pct": 44.8,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C folds to river bets 68.3% of the time versus a ~44.8% benchmark (n=82). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "id": "villain c-river_bluff_vs_over_folder-real-3",
+   "title": "Bluff the river vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain c",
+    "real"
+   ],
+   "status": "lean",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain C",
+   "template": "thin_value_vs_caller",
+   "tableSize": 4,
+   "effectiveStackBb": 84,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "Qd",
+    "Qh"
+   ],
+   "board": [
+    "9d",
+    "5s",
+    "3s",
+    "3d",
+    "Ac"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "Tiger (BTN) raises to 2.5bb",
+    "SB folds",
+    "Villain C (BB) calls 1.5bb",
+    "--- FLOP [9d 5s 3s]",
+    "Villain C (BB) checks",
+    "Tiger (BTN) bets 2.75bb",
+    "Villain C (BB) calls 2.75bb",
+    "--- TURN [9d 5s 3s 3d]",
+    "Villain C (BB) checks",
+    "Tiger (BTN) checks",
+    "--- RIVER [9d 5s 3s 3d Ac]",
+    "Villain C (BB) checks"
+   ],
+   "potBb": 11,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain c.showdown_weak_hands",
+     "label": "Shows a pair or worse at showdown %",
+     "value_pct": 52.9,
+     "n": 155,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "bet_33pct",
+    "acceptable": [
+     "bet_33pct",
+     "bet_50pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C shows a pair or worse at 52.9% of showdowns (n=155), so he pays off thin value bets.",
+    "rule": "Bet 33-50% pot with second pair or weak top pair."
+   },
+   "id": "villain c-thin_value_vs_caller-fabricated-1",
+   "title": "Bet thin for value vs a caller",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "thin_value_vs_caller",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 1
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain C",
+   "template": "river_bluff_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 101,
+   "heroPos": "CO",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "Js",
+    "4h"
+   ],
+   "board": [
+    "Tc",
+    "Ks",
+    "7s",
+    "Qd",
+    "7d"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Tiger (CO) raises to 3bb",
+    "BTN folds",
+    "SB folds",
+    "Villain C (BB) calls 2bb",
+    "--- FLOP [Tc Ks 7s]",
+    "Villain C (BB) checks",
+    "Tiger (CO) bets 3.25bb",
+    "Villain C (BB) calls 3.25bb",
+    "--- TURN [Tc Ks 7s Qd]",
+    "Villain C (BB) checks",
+    "Tiger (CO) checks",
+    "--- RIVER [Tc Ks 7s Qd 7d]",
+    "Villain C (BB) checks"
+   ],
+   "potBb": 13,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain c.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 68.3,
+     "n": 82,
+     "status": "lean",
+     "benchmark_pct": 44.8,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C folds to river bets 68.3% of the time versus a ~44.8% benchmark (n=82). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "id": "villain c-river_bluff_vs_over_folder-fabricated-1",
+   "title": "Bluff the river vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "lean",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain C",
+   "template": "thin_value_vs_caller",
+   "tableSize": 4,
+   "effectiveStackBb": 93,
+   "heroPos": "CO",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "Qc",
+    "2c"
+   ],
+   "board": [
+    "Qs",
+    "Kh",
+    "6h",
+    "8s",
+    "3h"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Tiger (CO) raises to 3bb",
+    "BTN folds",
+    "SB folds",
+    "Villain C (BB) calls 2bb",
+    "--- FLOP [Qs Kh 6h]",
+    "Villain C (BB) checks",
+    "Tiger (CO) bets 3.25bb",
+    "Villain C (BB) calls 3.25bb",
+    "--- TURN [Qs Kh 6h 8s]",
+    "Villain C (BB) checks",
+    "Tiger (CO) checks",
+    "--- RIVER [Qs Kh 6h 8s 3h]",
+    "Villain C (BB) checks"
+   ],
+   "potBb": 13,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain c.showdown_weak_hands",
+     "label": "Shows a pair or worse at showdown %",
+     "value_pct": 52.9,
+     "n": 155,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "bet_33pct",
+    "acceptable": [
+     "bet_33pct",
+     "bet_50pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C shows a pair or worse at 52.9% of showdowns (n=155), so he pays off thin value bets.",
+    "rule": "Bet 33-50% pot with second pair or weak top pair."
+   },
+   "id": "villain c-thin_value_vs_caller-fabricated-2",
+   "title": "Bet thin for value vs a caller",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "thin_value_vs_caller",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 3
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain C",
+   "template": "river_bluff_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 127,
+   "heroPos": "CO",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "8h",
+    "5s"
+   ],
+   "board": [
+    "Qd",
+    "As",
+    "7d",
+    "7c",
+    "2h"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Tiger (CO) raises to 2.5bb",
+    "BTN folds",
+    "SB folds",
+    "Villain C (BB) calls 1.5bb",
+    "--- FLOP [Qd As 7d]",
+    "Villain C (BB) checks",
+    "Tiger (CO) bets 2.75bb",
+    "Villain C (BB) calls 2.75bb",
+    "--- TURN [Qd As 7d 7c]",
+    "Villain C (BB) checks",
+    "Tiger (CO) checks",
+    "--- RIVER [Qd As 7d 7c 2h]",
+    "Villain C (BB) checks"
+   ],
+   "potBb": 11,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain c.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 68.3,
+     "n": 82,
+     "status": "lean",
+     "benchmark_pct": 44.8,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C folds to river bets 68.3% of the time versus a ~44.8% benchmark (n=82). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "id": "villain c-river_bluff_vs_over_folder-fabricated-2",
+   "title": "Bluff the river vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "lean",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain C",
+   "template": "thin_value_vs_caller",
+   "tableSize": 4,
+   "effectiveStackBb": 140,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "6s",
+    "7d"
+   ],
+   "board": [
+    "2s",
+    "9h",
+    "9s",
+    "6d",
+    "2c"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "Tiger (BTN) raises to 3bb",
+    "SB folds",
+    "Villain C (BB) calls 2bb",
+    "--- FLOP [2s 9h 9s]",
+    "Villain C (BB) checks",
+    "Tiger (BTN) bets 3.25bb",
+    "Villain C (BB) calls 3.25bb",
+    "--- TURN [2s 9h 9s 6d]",
+    "Villain C (BB) checks",
+    "Tiger (BTN) checks",
+    "--- RIVER [2s 9h 9s 6d 2c]",
+    "Villain C (BB) checks"
+   ],
+   "potBb": 13,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain c.showdown_weak_hands",
+     "label": "Shows a pair or worse at showdown %",
+     "value_pct": 52.9,
+     "n": 155,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "bet_33pct",
+    "acceptable": [
+     "bet_33pct",
+     "bet_50pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C shows a pair or worse at 52.9% of showdowns (n=155), so he pays off thin value bets.",
+    "rule": "Bet 33-50% pot with second pair or weak top pair."
+   },
+   "id": "villain c-thin_value_vs_caller-fabricated-3",
+   "title": "Bet thin for value vs a caller",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "thin_value_vs_caller",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain C",
+   "template": "stab_vs_low_cbettor",
+   "tableSize": 4,
+   "effectiveStackBb": 51,
+   "heroPos": "BB",
+   "villainPos": "SB",
+   "street": "flop",
+   "heroHand": [
+    "4d",
+    "2c"
+   ],
+   "board": [
+    "2h",
+    "3c",
+    "6h"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "BTN folds",
+    "Villain C (SB) raises to 4bb",
+    "Tiger (BB) calls 3bb",
+    "--- FLOP [2h 3c 6h]",
+    "Villain C (SB) checks"
+   ],
+   "potBb": 8,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain c.cbet_flop",
+     "label": "Flop c-bet %",
+     "value_pct": 33.5,
+     "n": 245,
+     "status": "graded"
+    },
+    {
+     "ref": "villain c.fold_to_bet_flop",
+     "label": "Folds to a flop bet %",
+     "value_pct": 66.8,
+     "n": 349,
+     "status": "graded",
+     "benchmark_pct": 37.1,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_50pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C c-bets only 33.5% (n=245) and folds to flop bets 66.8% (n=349). After he checks, bet.",
+    "rule": "Bet 50-66% pot with weak hands and draws after he checks as the raiser."
+   },
+   "id": "villain c-stab_vs_low_cbettor-fabricated-1",
+   "title": "Stab after he checks the flop",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "stab_vs_low_cbettor",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 1
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain C",
+   "template": "barrel_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 68,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "turn",
+   "heroHand": [
+    "2s",
+    "Jd"
+   ],
+   "board": [
+    "6c",
+    "4d",
+    "4s",
+    "Qd"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "Tiger (BTN) raises to 2.5bb",
+    "SB folds",
+    "Villain C (BB) calls 1.5bb",
+    "--- FLOP [6c 4d 4s]",
+    "Villain C (BB) checks",
+    "Tiger (BTN) bets 2.75bb",
+    "Villain C (BB) calls 2.75bb",
+    "--- TURN [6c 4d 4s Qd]",
+    "Villain C (BB) checks"
+   ],
+   "potBb": 11,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain c.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 57.5,
+     "n": 214,
+     "status": "graded",
+     "benchmark_pct": 38.9,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C folds to turn bets 57.5% of the time versus a ~38.9% benchmark (n=214). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "id": "villain c-barrel_vs_over_folder-fabricated-1",
+   "title": "Barrel the turn vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain C",
+   "template": "river_bluff_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 102,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "4s",
+    "Kh"
+   ],
+   "board": [
+    "5s",
+    "7c",
+    "Td",
+    "As",
+    "2d"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "Tiger (BTN) raises to 3.5bb",
+    "SB folds",
+    "Villain C (BB) calls 2.5bb",
+    "--- FLOP [5s 7c Td]",
+    "Villain C (BB) checks",
+    "Tiger (BTN) bets 3.75bb",
+    "Villain C (BB) calls 3.75bb",
+    "--- TURN [5s 7c Td As]",
+    "Villain C (BB) checks",
+    "Tiger (BTN) checks",
+    "--- RIVER [5s 7c Td As 2d]",
+    "Villain C (BB) checks"
+   ],
+   "potBb": 15,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain c.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 68.3,
+     "n": 82,
+     "status": "lean",
+     "benchmark_pct": 44.8,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C folds to river bets 68.3% of the time versus a ~44.8% benchmark (n=82). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "id": "villain c-river_bluff_vs_over_folder-fabricated-3",
+   "title": "Bluff the river vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "lean",
+   "difficulty": 3
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain C",
+   "template": "thin_value_vs_caller",
+   "tableSize": 4,
+   "effectiveStackBb": 98,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "6s",
+    "5d"
+   ],
+   "board": [
+    "Jh",
+    "3d",
+    "3c",
+    "6c",
+    "4s"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "Tiger (BTN) raises to 3.5bb",
+    "SB folds",
+    "Villain C (BB) calls 2.5bb",
+    "--- FLOP [Jh 3d 3c]",
+    "Villain C (BB) checks",
+    "Tiger (BTN) bets 3.75bb",
+    "Villain C (BB) calls 3.75bb",
+    "--- TURN [Jh 3d 3c 6c]",
+    "Villain C (BB) checks",
+    "Tiger (BTN) checks",
+    "--- RIVER [Jh 3d 3c 6c 4s]",
+    "Villain C (BB) checks"
+   ],
+   "potBb": 15,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain c.showdown_weak_hands",
+     "label": "Shows a pair or worse at showdown %",
+     "value_pct": 52.9,
+     "n": 155,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "bet_33pct",
+    "acceptable": [
+     "bet_33pct",
+     "bet_50pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C shows a pair or worse at 52.9% of showdowns (n=155), so he pays off thin value bets.",
+    "rule": "Bet 33-50% pot with second pair or weak top pair."
+   },
+   "id": "villain c-thin_value_vs_caller-fabricated-4",
+   "title": "Bet thin for value vs a caller",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "thin_value_vs_caller",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain C",
+   "template": "stab_vs_low_cbettor",
+   "tableSize": 4,
+   "effectiveStackBb": 115,
+   "heroPos": "BB",
+   "villainPos": "SB",
+   "street": "flop",
+   "heroHand": [
+    "8h",
+    "5h"
+   ],
+   "board": [
+    "6d",
+    "3h",
+    "Qd"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "BTN folds",
+    "Villain C (SB) raises to 3bb",
+    "Tiger (BB) calls 2bb",
+    "--- FLOP [6d 3h Qd]",
+    "Villain C (SB) checks"
+   ],
+   "potBb": 6,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain c.cbet_flop",
+     "label": "Flop c-bet %",
+     "value_pct": 33.5,
+     "n": 245,
+     "status": "graded"
+    },
+    {
+     "ref": "villain c.fold_to_bet_flop",
+     "label": "Folds to a flop bet %",
+     "value_pct": 66.8,
+     "n": 349,
+     "status": "graded",
+     "benchmark_pct": 37.1,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_50pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C c-bets only 33.5% (n=245) and folds to flop bets 66.8% (n=349). After he checks, bet.",
+    "rule": "Bet 50-66% pot with weak hands and draws after he checks as the raiser."
+   },
+   "id": "villain c-stab_vs_low_cbettor-fabricated-2",
+   "title": "Stab after he checks the flop",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "stab_vs_low_cbettor",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain C",
+   "template": "barrel_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 132,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "turn",
+   "heroHand": [
+    "5s",
+    "2h"
+   ],
+   "board": [
+    "7s",
+    "5h",
+    "Ad",
+    "6h"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "Tiger (BTN) raises to 3bb",
+    "SB folds",
+    "Villain C (BB) calls 2bb",
+    "--- FLOP [7s 5h Ad]",
+    "Villain C (BB) checks",
+    "Tiger (BTN) bets 3.25bb",
+    "Villain C (BB) calls 3.25bb",
+    "--- TURN [7s 5h Ad 6h]",
+    "Villain C (BB) checks"
+   ],
+   "potBb": 13,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain c.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 57.5,
+     "n": 214,
+     "status": "graded",
+     "benchmark_pct": 38.9,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C folds to turn bets 57.5% of the time versus a ~38.9% benchmark (n=214). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "id": "villain c-barrel_vs_over_folder-fabricated-2",
+   "title": "Barrel the turn vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 1
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain C",
+   "template": "river_bluff_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 149,
+   "heroPos": "CO",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "As",
+    "4h"
+   ],
+   "board": [
+    "8d",
+    "9d",
+    "7h",
+    "5d",
+    "3c"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Tiger (CO) raises to 3.5bb",
+    "BTN folds",
+    "SB folds",
+    "Villain C (BB) calls 2.5bb",
+    "--- FLOP [8d 9d 7h]",
+    "Villain C (BB) checks",
+    "Tiger (CO) bets 3.75bb",
+    "Villain C (BB) calls 3.75bb",
+    "--- TURN [8d 9d 7h 5d]",
+    "Villain C (BB) checks",
+    "Tiger (CO) checks",
+    "--- RIVER [8d 9d 7h 5d 3c]",
+    "Villain C (BB) checks"
+   ],
+   "potBb": 15,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain c.fold_to_bet_river",
+     "label": "Folds to a river bet %",
+     "value_pct": 68.3,
+     "n": 82,
+     "status": "lean",
+     "benchmark_pct": 44.8,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_50pct",
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain C folds to river bets 68.3% of the time versus a ~44.8% benchmark (n=82). Bet your missed hands.",
+    "rule": "Bet 50-75% pot with missed hands."
+   },
+   "id": "villain c-river_bluff_vs_over_folder-fabricated-4",
+   "title": "Bluff the river vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_bluff_vs_over_folder",
+    "villain c",
+    "fabricated"
+   ],
+   "status": "lean",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_real",
+   "villain": "Villain D",
+   "template": "barrel_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 63.76,
+   "heroPos": "BB",
+   "villainPos": "CO",
+   "street": "turn",
+   "heroHand": [
+    "8d",
+    "8s"
+   ],
+   "board": [
+    "Ac",
+    "Tc",
+    "2h",
+    "3d"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "Tiger (BB) posts big blind 1bb",
+    "Villain D (CO) raises to 3.5bb",
+    "Villain B (BTN) folds",
+    "SB folds",
+    "Tiger (BB) raises to 9.12bb",
+    "Villain D (CO) calls 5.62bb",
+    "--- FLOP [Ac Tc 2h]",
+    "Tiger (BB) bets 14.05bb",
+    "Villain D (CO) calls 14.05bb",
+    "--- TURN [Ac Tc 2h 3d]"
+   ],
+   "potBb": 46.84,
+   "toCallBb": 0,
+   "whatTigerDid": "bet_87pct",
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-04",
+    "psHandId": 250000000455
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain d.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 42.3,
+     "n": 246,
+     "status": "graded",
+     "benchmark_pct": 38.5,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain D folds to turn bets 42.3% of the time versus a ~38.5% benchmark (n=246). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "id": "villain d-barrel_vs_over_folder-real-1",
+   "title": "Barrel the turn vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain d",
+    "real"
+   ],
+   "status": "graded",
+   "difficulty": 3
+  },
+  {
+   "kind": "villain_real",
+   "villain": "Villain D",
+   "template": "river_vs_value_heavy_bettor",
+   "tableSize": 4,
+   "effectiveStackBb": 663.42,
+   "heroPos": "SB",
+   "villainPos": "BB",
+   "street": "river",
+   "heroHand": [
+    "Kc",
+    "9h"
+   ],
+   "board": [
+    "Ks",
+    "4c",
+    "7d",
+    "Kd",
+    "Ad"
+   ],
+   "history": [
+    "Tiger (SB) posts small blind 0.5bb",
+    "Villain D (BB) posts big blind 1bb",
+    "Villain B (CO) raises to 4.5bb",
+    "Villain C (BTN) folds",
+    "Tiger (SB) calls 4bb",
+    "Villain D (BB) raises to 14.62bb",
+    "Villain B (CO) calls 10.12bb",
+    "Tiger (SB) calls 10.12bb",
+    "--- FLOP [Ks 4c 7d]",
+    "Tiger (SB) checks",
+    "Villain D (BB) checks",
+    "Villain B (CO) checks",
+    "--- TURN [Ks 4c 7d Kd]",
+    "Tiger (SB) checks",
+    "Villain D (BB) bets 21.93bb",
+    "Villain B (CO) folds",
+    "Tiger (SB) calls 21.93bb",
+    "--- RIVER [Ks 4c 7d Kd Ad]",
+    "Tiger (SB) checks",
+    "Villain D (BB) bets 43.86bb"
+   ],
+   "potBb": 131.58,
+   "toCallBb": 43.86,
+   "whatTigerDid": "call",
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-27",
+    "psHandId": 250000002107
+   },
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain d.river_aggression_weak_at_showdown",
+     "label": "Weak hands in shown-down river bets %",
+     "value_pct": 26.8,
+     "n": 56,
+     "status": "lean"
+    },
+    {
+     "ref": "villain d.wsd",
+     "label": "Wins at showdown %",
+     "value_pct": 61.2,
+     "n": 268,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call",
+     "raise"
+    ],
+    "forbidden": [],
+    "why": "Only 26.8% of Villain D's shown-down river bets were weak hands (n=56) and he wins 61.2% of showdowns. Fold bluff-catchers and call with top pair or better.",
+    "rule": "Call with top pair or better; fold bluff-catchers."
+   },
+   "id": "villain d-river_vs_value_heavy_bettor-real-1",
+   "title": "River bet from a value-heavy bettor",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_vs_value_heavy_bettor",
+    "villain d",
+    "real"
+   ],
+   "status": "lean",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_real",
+   "villain": "Villain D",
+   "template": "river_vs_value_heavy_bettor",
+   "tableSize": 4,
+   "effectiveStackBb": 781.2,
+   "heroPos": "BTN",
+   "villainPos": "SB",
+   "street": "river",
+   "heroHand": [
+    "As",
+    "Qs"
+   ],
+   "board": [
+    "Qh",
+    "Qc",
+    "6s",
+    "Ac",
+    "9d"
+   ],
+   "history": [
+    "Villain D (SB) posts small blind 0.5bb",
+    "Villain B (BB) posts big blind 1bb",
+    "Villain C (CO) raises to 2.87bb",
+    "Tiger (BTN) raises to 10.11bb",
+    "Villain D (SB) raises to 22.15bb",
+    "Villain B (BB) folds",
+    "Villain C (CO) folds",
+    "Tiger (BTN) calls 12.04bb",
+    "--- FLOP [Qh Qc 6s]",
+    "Villain D (SB) checks",
+    "Tiger (BTN) checks",
+    "--- TURN [Qh Qc 6s Ac]",
+    "Villain D (SB) bets 24.08bb",
+    "Tiger (BTN) calls 24.08bb",
+    "--- RIVER [Qh Qc 6s Ac 9d]",
+    "Villain D (SB) checks",
+    "Tiger (BTN) bets 96.33bb",
+    "Villain D (SB) raises to 240.82bb"
+   ],
+   "potBb": 433.48,
+   "toCallBb": 144.49,
+   "whatTigerDid": "call",
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-27",
+    "psHandId": 250000002132
+   },
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain d.river_aggression_weak_at_showdown",
+     "label": "Weak hands in shown-down river bets %",
+     "value_pct": 26.8,
+     "n": 56,
+     "status": "lean"
+    },
+    {
+     "ref": "villain d.wsd",
+     "label": "Wins at showdown %",
+     "value_pct": 61.2,
+     "n": 268,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call",
+     "raise"
+    ],
+    "forbidden": [],
+    "why": "Only 26.8% of Villain D's shown-down river bets were weak hands (n=56) and he wins 61.2% of showdowns. Fold bluff-catchers and call with top pair or better.",
+    "rule": "Call with top pair or better; fold bluff-catchers."
+   },
+   "id": "villain d-river_vs_value_heavy_bettor-real-2",
+   "title": "River bet from a value-heavy bettor",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_vs_value_heavy_bettor",
+    "villain d",
+    "real"
+   ],
+   "status": "lean",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_real",
+   "villain": "Villain D",
+   "template": "barrel_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 567.8,
+   "heroPos": "SB",
+   "villainPos": "BB",
+   "street": "turn",
+   "heroHand": [
+    "9h",
+    "7h"
+   ],
+   "board": [
+    "Ks",
+    "4h",
+    "As",
+    "Kd"
+   ],
+   "history": [
+    "Tiger (SB) posts small blind 0.5bb",
+    "Villain D (BB) posts big blind 1bb",
+    "Villain B (CO) folds",
+    "Villain C (BTN) folds",
+    "Tiger (SB) raises to 3bb",
+    "Villain D (BB) calls 2bb",
+    "--- FLOP [Ks 4h As]",
+    "Tiger (SB) bets 3bb",
+    "Villain D (BB) calls 3bb",
+    "--- TURN [Ks 4h As Kd]"
+   ],
+   "potBb": 12,
+   "toCallBb": 0,
+   "whatTigerDid": "check",
+   "source": {
+    "type": "hand_history",
+    "file": "2025-06-27",
+    "psHandId": 250000002139
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain d.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 42.3,
+     "n": 246,
+     "status": "graded",
+     "benchmark_pct": 38.5,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain D folds to turn bets 42.3% of the time versus a ~38.5% benchmark (n=246). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "id": "villain d-barrel_vs_over_folder-real-2",
+   "title": "Barrel the turn vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain d",
+    "real"
+   ],
+   "status": "graded",
+   "difficulty": 1
+  },
+  {
+   "kind": "villain_real",
+   "villain": "Villain D",
+   "template": "river_vs_value_heavy_bettor",
+   "tableSize": 4,
+   "effectiveStackBb": 134.66,
+   "heroPos": "SB",
+   "villainPos": "BTN",
+   "street": "river",
+   "heroHand": [
+    "2d",
+    "Ad"
+   ],
+   "board": [
+    "2h",
+    "Ah",
+    "3s",
+    "Qd",
+    "3c"
+   ],
+   "history": [
+    "Tiger (SB) posts small blind 0.5bb",
+    "Villain B (BB) posts big blind 1bb",
+    "Villain C (CO) folds",
+    "Villain D (BTN) calls 1bb",
+    "Tiger (SB) raises to 4bb",
+    "Villain B (BB) raises to 7bb",
+    "Villain D (BTN) calls 6bb",
+    "Tiger (SB) calls 3bb",
+    "--- FLOP [2h Ah 3s]",
+    "Tiger (SB) bets 10.5bb",
+    "Villain B (BB) folds",
+    "Villain D (BTN) calls 10.5bb",
+    "--- TURN [2h Ah 3s Qd]",
+    "Tiger (SB) bets 21bb",
+    "Villain D (BTN) calls 21bb",
+    "--- RIVER [2h Ah 3s Qd 3c]",
+    "Tiger (SB) checks",
+    "Villain D (BTN) bets 96.16bb"
+   ],
+   "potBb": 180.16,
+   "toCallBb": 96.16,
+   "whatTigerDid": "fold",
+   "source": {
+    "type": "hand_history",
+    "file": "2026-11-05",
+    "psHandId": 250000002298
+   },
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain d.river_aggression_weak_at_showdown",
+     "label": "Weak hands in shown-down river bets %",
+     "value_pct": 26.8,
+     "n": 56,
+     "status": "lean"
+    },
+    {
+     "ref": "villain d.wsd",
+     "label": "Wins at showdown %",
+     "value_pct": 61.2,
+     "n": 268,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "call",
+    "acceptable": [
+     "call",
+     "raise"
+    ],
+    "forbidden": [],
+    "why": "Only 26.8% of Villain D's shown-down river bets were weak hands (n=56) and he wins 61.2% of showdowns. Fold bluff-catchers and call with top pair or better.",
+    "rule": "Call with top pair or better; fold bluff-catchers."
+   },
+   "id": "villain d-river_vs_value_heavy_bettor-real-3",
+   "title": "River bet from a value-heavy bettor",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_vs_value_heavy_bettor",
+    "villain d",
+    "real"
+   ],
+   "status": "lean",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain D",
+   "template": "three_bet_bluff_vs_non_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 45,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "preflop",
+   "heroHand": [
+    "Kd",
+    "2c"
+   ],
+   "board": [],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "Villain D (BTN) raises to 2.5bb",
+    "SB folds"
+   ],
+   "potBb": 4,
+   "toCallBb": 1.5,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "fold",
+    "call",
+    "3bet"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain d.fold_to_3bet",
+     "label": "Folds to a 3-bet %",
+     "value_pct": 13,
+     "n": 115,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [
+     "3bet"
+    ],
+    "why": "Villain D folds to a 3-bet only 13.0% of the time (n=115). A bluff 3-bet needs folds, so call or fold instead.",
+    "rule": "Never 3-bet bluff; call playable hands and fold the rest."
+   },
+   "id": "villain d-three_bet_bluff_vs_non_folder-fabricated-1",
+   "title": "Do not 3-bet bluff a player who will not fold",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "three_bet_bluff_vs_non_folder",
+    "villain d",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 3
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain D",
+   "template": "barrel_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 62,
+   "heroPos": "BTN",
+   "villainPos": "BB",
+   "street": "turn",
+   "heroHand": [
+    "3s",
+    "Jd"
+   ],
+   "board": [
+    "3d",
+    "As",
+    "Ad",
+    "Kd"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "Tiger (BTN) raises to 3bb",
+    "SB folds",
+    "Villain D (BB) calls 2bb",
+    "--- FLOP [3d As Ad]",
+    "Villain D (BB) checks",
+    "Tiger (BTN) bets 3.25bb",
+    "Villain D (BB) calls 3.25bb",
+    "--- TURN [3d As Ad Kd]",
+    "Villain D (BB) checks"
+   ],
+   "potBb": 13,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain d.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 42.3,
+     "n": 246,
+     "status": "graded",
+     "benchmark_pct": 38.5,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain D folds to turn bets 42.3% of the time versus a ~38.5% benchmark (n=246). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "id": "villain d-barrel_vs_over_folder-fabricated-1",
+   "title": "Barrel the turn vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain d",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain D",
+   "template": "three_bet_bluff_vs_non_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 79,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "preflop",
+   "heroHand": [
+    "9c",
+    "2c"
+   ],
+   "board": [],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "Villain D (BTN) raises to 2.5bb",
+    "SB folds"
+   ],
+   "potBb": 4,
+   "toCallBb": 1.5,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "fold",
+    "call",
+    "3bet"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain d.fold_to_3bet",
+     "label": "Folds to a 3-bet %",
+     "value_pct": 13,
+     "n": 115,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [
+     "3bet"
+    ],
+    "why": "Villain D folds to a 3-bet only 13.0% of the time (n=115). A bluff 3-bet needs folds, so call or fold instead.",
+    "rule": "Never 3-bet bluff; call playable hands and fold the rest."
+   },
+   "id": "villain d-three_bet_bluff_vs_non_folder-fabricated-2",
+   "title": "Do not 3-bet bluff a player who will not fold",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "three_bet_bluff_vs_non_folder",
+    "villain d",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain D",
+   "template": "river_vs_value_heavy_bettor",
+   "tableSize": 4,
+   "effectiveStackBb": 96,
+   "heroPos": "BB",
+   "villainPos": "BTN",
+   "street": "river",
+   "heroHand": [
+    "4s",
+    "8s"
+   ],
+   "board": [
+    "2h",
+    "As",
+    "6h",
+    "Td",
+    "6d"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "CO folds",
+    "Villain D (BTN) raises to 2.5bb",
+    "SB folds",
+    "Tiger (BB) calls 1.5bb",
+    "--- FLOP [2h As 6h]",
+    "Tiger (BB) checks",
+    "Villain D (BTN) bets 2.75bb",
+    "Tiger (BB) calls 2.75bb",
+    "--- TURN [2h As 6h Td]",
+    "Tiger (BB) checks",
+    "Villain D (BTN) checks",
+    "--- RIVER [2h As 6h Td 6d]",
+    "Tiger (BB) checks",
+    "Villain D (BTN) bets 5.5bb"
+   ],
+   "potBb": 16.5,
+   "toCallBb": 5.5,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "fold",
+    "call",
+    "raise"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain d.river_aggression_weak_at_showdown",
+     "label": "Weak hands in shown-down river bets %",
+     "value_pct": 26.8,
+     "n": 56,
+     "status": "lean"
+    },
+    {
+     "ref": "villain d.wsd",
+     "label": "Wins at showdown %",
+     "value_pct": 61.2,
+     "n": 268,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [],
+    "why": "Only 26.8% of Villain D's shown-down river bets were weak hands (n=56) and he wins 61.2% of showdowns. Fold bluff-catchers and call with top pair or better.",
+    "rule": "Call with top pair or better; fold bluff-catchers."
+   },
+   "id": "villain d-river_vs_value_heavy_bettor-fabricated-1",
+   "title": "River bet from a value-heavy bettor",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "river_vs_value_heavy_bettor",
+    "villain d",
+    "fabricated"
+   ],
+   "status": "lean",
+   "difficulty": 1
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain D",
+   "template": "barrel_vs_over_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 113,
+   "heroPos": "CO",
+   "villainPos": "BB",
+   "street": "turn",
+   "heroHand": [
+    "8s",
+    "2c"
+   ],
+   "board": [
+    "2h",
+    "5h",
+    "Th",
+    "4h"
+   ],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Tiger (CO) raises to 3bb",
+    "BTN folds",
+    "SB folds",
+    "Villain D (BB) calls 2bb",
+    "--- FLOP [2h 5h Th]",
+    "Villain D (BB) checks",
+    "Tiger (CO) bets 3.25bb",
+    "Villain D (BB) calls 3.25bb",
+    "--- TURN [2h 5h Th 4h]",
+    "Villain D (BB) checks"
+   ],
+   "potBb": 13,
+   "toCallBb": 0,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "check",
+    "bet_33pct",
+    "bet_50pct",
+    "bet_66pct",
+    "bet_75pct",
+    "bet_100pct"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain d.fold_to_bet_turn",
+     "label": "Folds to a turn bet %",
+     "value_pct": 42.3,
+     "n": 246,
+     "status": "graded",
+     "benchmark_pct": 38.5,
+     "benchmark_approximate": true
+    }
+   ],
+   "exploit": {
+    "best": "bet_66pct",
+    "acceptable": [
+     "bet_66pct",
+     "bet_75pct"
+    ],
+    "forbidden": [
+     "check"
+    ],
+    "why": "Villain D folds to turn bets 42.3% of the time versus a ~38.5% benchmark (n=246). Keep betting the turn.",
+    "rule": "Bet 66-75% pot on the turn with weak hands and draws."
+   },
+   "id": "villain d-barrel_vs_over_folder-fabricated-2",
+   "title": "Barrel the turn vs an over-folder",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "barrel_vs_over_folder",
+    "villain d",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 2
+  },
+  {
+   "kind": "villain_fabricated",
+   "villain": "Villain D",
+   "template": "three_bet_bluff_vs_non_folder",
+   "tableSize": 4,
+   "effectiveStackBb": 130,
+   "heroPos": "BTN",
+   "villainPos": "CO",
+   "street": "preflop",
+   "heroHand": [
+    "4s",
+    "7s"
+   ],
+   "board": [],
+   "history": [
+    "SB posts small blind 0.5bb",
+    "BB posts big blind 1bb",
+    "Villain D (CO) raises to 2.5bb"
+   ],
+   "potBb": 4,
+   "toCallBb": 2.5,
+   "source": {
+    "type": "constructed"
+   },
+   "options": [
+    "fold",
+    "call",
+    "3bet"
+   ],
+   "driverStats": [
+    {
+     "ref": "villain d.fold_to_3bet",
+     "label": "Folds to a 3-bet %",
+     "value_pct": 13,
+     "n": 115,
+     "status": "graded"
+    }
+   ],
+   "exploit": {
+    "best": "fold",
+    "acceptable": [
+     "fold"
+    ],
+    "forbidden": [
+     "3bet"
+    ],
+    "why": "Villain D folds to a 3-bet only 13.0% of the time (n=115). A bluff 3-bet needs folds, so call or fold instead.",
+    "rule": "Never 3-bet bluff; call playable hands and fold the rest."
+   },
+   "id": "villain d-three_bet_bluff_vs_non_folder-fabricated-3",
+   "title": "Do not 3-bet bluff a player who will not fold",
+   "baseline": null,
+   "baselineNote": "No solver baseline supplied.",
+   "tags": [
+    "three_bet_bluff_vs_non_folder",
+    "villain d",
+    "fabricated"
+   ],
+   "status": "graded",
+   "difficulty": 3
+  }
+ ]
+}

@@ -1,0 +1,1757 @@
+{
+ "meta": {
+  "hands_analyzed": 2563,
+  "sessions": 15,
+  "source": "13 historical PokerNow sessions (May 24\u2013Jun 27 2025), plus Nov 5 and Nov 13 2026 \u00b7 15 sessions \u00b7 2,563 unique hands",
+  "avg_table_size": 3.7,
+  "latest_session": {
+   "date": "2026-11-13",
+   "file": "2026-11-13",
+   "hands": 127,
+   "sha256": "28088971a38739cb9cfa65748fe06708dc84033a1eda1ead0246b7fa72f7534a",
+   "hand_id_min": "250000002437",
+   "hand_id_max": "250000002563",
+   "seat_counts": {
+    "3": 54,
+    "2": 2,
+    "4": 10,
+    "5": 61
+   }
+  },
+  "historical_avg_table_size": 3.7
+ },
+ "players": {
+  "Villain A": {
+   "hands": 756,
+   "avg_table_size": 4.1,
+   "stats": {
+    "vpip": {
+     "pct": 53.3,
+     "num": 403,
+     "n": 756
+    },
+    "pfr": {
+     "pct": 28.2,
+     "num": 213,
+     "n": 756
+    },
+    "rfi": {
+     "pct": 43.6,
+     "num": 133,
+     "n": 305
+    },
+    "rfi_btn": {
+     "pct": 48.5,
+     "num": 49,
+     "n": 101
+    },
+    "rfi_sb": {
+     "pct": 42.4,
+     "num": 14,
+     "n": 33
+    },
+    "open_limp_when_first_in": {
+     "pct": 10.2,
+     "num": 31,
+     "n": 305
+    },
+    "iso_raise_vs_limp": {
+     "pct": 28.6,
+     "num": 12,
+     "n": 42
+    },
+    "bb_fold_vs_open": {
+     "pct": 30.6,
+     "num": 33,
+     "n": 108
+    },
+    "bb_3bet_vs_open": {
+     "pct": 14.8,
+     "num": 16,
+     "n": 108
+    },
+    "three_bet": {
+     "pct": 15.4,
+     "num": 52,
+     "n": 338
+    },
+    "fold_to_3bet": {
+     "pct": 35.5,
+     "num": 11,
+     "n": 31
+    },
+    "four_bet_vs_3bet": {
+     "pct": 9.7,
+     "num": 3,
+     "n": 31
+    },
+    "cbet_flop": {
+     "pct": 68.4,
+     "num": 93,
+     "n": 136
+    },
+    "barrel_turn": {
+     "pct": 62.3,
+     "num": 33,
+     "n": 53
+    },
+    "barrel_river": {
+     "pct": 64.7,
+     "num": 11,
+     "n": 17
+    },
+    "fold_to_cbet": {
+     "pct": 45.1,
+     "num": 37,
+     "n": 82
+    },
+    "raise_vs_cbet": {
+     "pct": 4.9,
+     "num": 4,
+     "n": 82
+    },
+    "fold_to_bet_flop": {
+     "pct": 50.3,
+     "num": 75,
+     "n": 149,
+     "benchmark_pct": 36.8
+    },
+    "fold_to_bet_turn": {
+     "pct": 47.7,
+     "num": 42,
+     "n": 88,
+     "benchmark_pct": 39.0
+    },
+    "fold_to_bet_river": {
+     "pct": 68.8,
+     "num": 33,
+     "n": 48,
+     "benchmark_pct": 39.8
+    },
+    "check_raise": {
+     "pct": 9.0,
+     "num": 13,
+     "n": 144
+    },
+    "aggression_factor": {
+     "value": 2.09,
+     "n": 393
+    },
+    "wtsd": {
+     "pct": 17.2,
+     "num": 63,
+     "n": 366
+    },
+    "wsd": {
+     "pct": 57.1,
+     "num": 36,
+     "n": 63
+    },
+    "showdown_weak_hands": {
+     "pct": 44.4,
+     "num": 28,
+     "n": 63
+    },
+    "river_aggression_weak_at_showdown": {
+     "pct": 35.3,
+     "num": 6,
+     "n": 17
+    },
+    "all_in_hands": {
+     "pct": 3.0,
+     "num": 23,
+     "n": 756
+    }
+   },
+   "sizing": {
+    "open_raise_bb_median": {
+     "value": 5.0,
+     "n": 158
+    },
+    "three_bet_bb_median": {
+     "value": 14.0,
+     "n": 52
+    },
+    "bet_pct_pot_median": {
+     "flop": 50.0,
+     "turn": 74.9,
+     "river": 75.0
+    },
+    "bets_counted": {
+     "flop": 107,
+     "turn": 80,
+     "river": 50
+    }
+   },
+   "study_notes": [
+    {
+     "rule": "Villain A opens to a median 5.0bb (n=158). You need a stronger hand to defend, and 3-bet for value.",
+     "stat_ref": "villain a.open_raise_bb_median",
+     "n": 158,
+     "status": "graded",
+     "template": "big_open_defense"
+    },
+    {
+     "rule": "Villain A folds to river bets 68.8% of the time (n=48) versus a 39.8% benchmark. Bluff the river.",
+     "stat_ref": "villain a.fold_to_bet_river",
+     "n": 48,
+     "status": "lean",
+     "template": "river_bluff_vs_over_folder"
+    },
+    {
+     "rule": "Villain A c-bets 68.4% of the time (n=136) and folds to c-bets 45.1% (n=82). Call or raise with a piece or a draw.",
+     "stat_ref": "villain a.cbet_flop",
+     "n": 136,
+     "status": "graded",
+     "template": "defend_vs_wide_cbet"
+    },
+    {
+     "rule": "Villain A goes to showdown only 17.2% of the time (n=366). He gives up easily, so apply pressure on later streets.",
+     "stat_ref": "villain a.wtsd",
+     "n": 366,
+     "status": "graded",
+     "template": null
+    },
+    {
+     "rule": "Villain A folds to a 3-bet 35.5% of the time (n=31, small sample). Treat as a lean, not a rule.",
+     "stat_ref": "villain a.fold_to_3bet",
+     "n": 31,
+     "status": "lean",
+     "template": null
+    }
+   ],
+   "description": "Enters a lot of pots and raises often preflop. Frequently continuation-bets the flop after taking the lead."
+  },
+  "Villain B": {
+   "hands": 1959,
+   "avg_table_size": 3.7,
+   "stats": {
+    "vpip": {
+     "pct": 58.3,
+     "num": 1142,
+     "n": 1959
+    },
+    "pfr": {
+     "pct": 38.6,
+     "num": 757,
+     "n": 1959
+    },
+    "rfi": {
+     "pct": 51.4,
+     "num": 427,
+     "n": 831
+    },
+    "rfi_btn": {
+     "pct": 51.8,
+     "num": 186,
+     "n": 359
+    },
+    "rfi_sb": {
+     "pct": 57.3,
+     "num": 82,
+     "n": 143
+    },
+    "open_limp_when_first_in": {
+     "pct": 5.2,
+     "num": 43,
+     "n": 831
+    },
+    "iso_raise_vs_limp": {
+     "pct": 51.2,
+     "num": 88,
+     "n": 172
+    },
+    "bb_fold_vs_open": {
+     "pct": 25.1,
+     "num": 87,
+     "n": 347
+    },
+    "bb_3bet_vs_open": {
+     "pct": 28.8,
+     "num": 100,
+     "n": 347
+    },
+    "three_bet": {
+     "pct": 25.8,
+     "num": 201,
+     "n": 779
+    },
+    "fold_to_3bet": {
+     "pct": 8.0,
+     "num": 9,
+     "n": 113
+    },
+    "four_bet_vs_3bet": {
+     "pct": 9.7,
+     "num": 11,
+     "n": 113
+    },
+    "cbet_flop": {
+     "pct": 61.2,
+     "num": 296,
+     "n": 484
+    },
+    "barrel_turn": {
+     "pct": 54.2,
+     "num": 65,
+     "n": 120
+    },
+    "barrel_river": {
+     "pct": 38.9,
+     "num": 14,
+     "n": 36
+    },
+    "fold_to_cbet": {
+     "pct": 51.3,
+     "num": 100,
+     "n": 195
+    },
+    "raise_vs_cbet": {
+     "pct": 6.2,
+     "num": 12,
+     "n": 195
+    },
+    "fold_to_bet_flop": {
+     "pct": 53.0,
+     "num": 203,
+     "n": 383,
+     "benchmark_pct": 37.4,
+     "benchmark_approximate": true
+    },
+    "fold_to_bet_turn": {
+     "pct": 50.2,
+     "num": 117,
+     "n": 233,
+     "benchmark_pct": 37.8,
+     "benchmark_approximate": true
+    },
+    "fold_to_bet_river": {
+     "pct": 66.7,
+     "num": 98,
+     "n": 147,
+     "benchmark_pct": 44.4,
+     "benchmark_approximate": true
+    },
+    "check_raise": {
+     "pct": 5.7,
+     "num": 23,
+     "n": 403
+    },
+    "aggression_factor": {
+     "value": 2.15,
+     "n": 889,
+     "scope_note": "Historical sessions through Jun 27 2025; latest-session ratio is shown separately."
+    },
+    "wtsd": {
+     "pct": 21.0,
+     "num": 226,
+     "n": 1076
+    },
+    "wsd": {
+     "pct": 59.5,
+     "num": 135,
+     "n": 227
+    },
+    "showdown_weak_hands": {
+     "pct": 48.8,
+     "num": 106,
+     "n": 217
+    },
+    "river_aggression_weak_at_showdown": {
+     "pct": 20.8,
+     "num": 10,
+     "n": 48
+    },
+    "all_in_hands": {
+     "pct": 2.2,
+     "num": 43,
+     "n": 1959
+    }
+   },
+   "sizing": {
+    "open_raise_bb_median": {
+     "value": 3.5,
+     "n": 460
+    },
+    "three_bet_bb_median": {
+     "value": 12.0,
+     "n": 181
+    },
+    "bet_pct_pot_median": {
+     "flop": 50.0,
+     "turn": 75.0,
+     "river": 99.1
+    },
+    "bets_counted": {
+     "flop": 300,
+     "turn": 161,
+     "river": 92
+    },
+    "scope_note": "Historical sessions through Jun 27 2025. Raw historical samples are unavailable; these medians are not pooled with the latest session."
+   },
+   "study_notes": [
+    {
+     "rule": "Never 3-bet bluff Villain B. He folds to a 3-bet only 8.0% of the time (n=113). Value 3-bet and call; do not bluff.",
+     "stat_ref": "villain b.fold_to_3bet",
+     "n": 113,
+     "status": "graded",
+     "template": "three_bet_bluff_vs_non_folder"
+    },
+    {
+     "rule": "Villain B 3-bets 25.8% of hands (n=779). Defend wider in position and do not fold to his 3-bets by default; 4-bet only for value.",
+     "stat_ref": "villain b.three_bet",
+     "n": 779,
+     "status": "graded",
+     "template": "defend_vs_wide_3bettor"
+    },
+    {
+     "rule": "Villain B folds to river bets 66.7% of the time (n=147) versus a ~~44.4% break-even benchmark. Bluff missed hands on the river.",
+     "stat_ref": "villain b.fold_to_bet_river",
+     "n": 147,
+     "status": "graded",
+     "template": "river_bluff_vs_over_folder"
+    },
+    {
+     "rule": "Villain B opens 51.4% of hands first in (n=831). Re-raise and defend wider than against a normal opener.",
+     "stat_ref": "villain b.rfi",
+     "n": 831,
+     "status": "graded",
+     "template": null
+    },
+    {
+     "rule": "When Villain B bets the river and it goes to showdown, only 20.8% were weak hands (n=48). Fold bluff-catchers to his big river bets.",
+     "stat_ref": "villain b.river_aggression_weak_at_showdown",
+     "n": 48,
+     "status": "lean",
+     "template": "river_vs_value_heavy_bettor"
+    }
+   ],
+   "latest_session": {
+    "date": "2026-11-13",
+    "source_file": "2026-11-13",
+    "hands": 64,
+    "avg_table_size": 5.0,
+    "stats": {
+     "vpip": {
+      "num": 43,
+      "n": 64,
+      "pct": 67.2
+     },
+     "pfr": {
+      "num": 34,
+      "n": 64,
+      "pct": 53.1
+     },
+     "rfi": {
+      "num": 11,
+      "n": 18,
+      "pct": 61.1
+     },
+     "rfi_btn": {
+      "num": 1,
+      "n": 1,
+      "pct": 100.0
+     },
+     "rfi_sb": {
+      "num": 0,
+      "n": 0,
+      "pct": 0
+     },
+     "open_limp_when_first_in": {
+      "num": 1,
+      "n": 18,
+      "pct": 5.6
+     },
+     "iso_raise_vs_limp": {
+      "num": 19,
+      "n": 28,
+      "pct": 67.9
+     },
+     "bb_fold_vs_open": {
+      "num": 2,
+      "n": 6,
+      "pct": 33.3
+     },
+     "bb_3bet_vs_open": {
+      "num": 0,
+      "n": 6,
+      "pct": 0.0
+     },
+     "three_bet": {
+      "num": 4,
+      "n": 18,
+      "pct": 22.2
+     },
+     "fold_to_3bet": {
+      "num": 0,
+      "n": 1,
+      "pct": 0.0
+     },
+     "four_bet_vs_3bet": {
+      "num": 0,
+      "n": 1,
+      "pct": 0.0
+     },
+     "cbet_flop": {
+      "num": 13,
+      "n": 24,
+      "pct": 54.2
+     },
+     "barrel_turn": {
+      "num": 5,
+      "n": 8,
+      "pct": 62.5
+     },
+     "barrel_river": {
+      "num": 0,
+      "n": 2,
+      "pct": 0.0
+     },
+     "fold_to_cbet": {
+      "num": 2,
+      "n": 3,
+      "pct": 66.7
+     },
+     "raise_vs_cbet": {
+      "num": 0,
+      "n": 3,
+      "pct": 0.0
+     },
+     "fold_to_bet_flop": {
+      "num": 4,
+      "n": 16,
+      "pct": 25.0,
+      "benchmark_pct": 28.1
+     },
+     "fold_to_bet_turn": {
+      "num": 4,
+      "n": 9,
+      "pct": 44.4,
+      "benchmark_pct": 35.9
+     },
+     "fold_to_bet_river": {
+      "num": 8,
+      "n": 10,
+      "pct": 80.0,
+      "benchmark_pct": 44.2
+     },
+     "check_raise": {
+      "num": 0,
+      "n": 15,
+      "pct": 0.0
+     },
+     "wtsd": {
+      "num": 15,
+      "n": 43,
+      "pct": 34.9
+     },
+     "wsd": {
+      "num": 2,
+      "n": 15,
+      "pct": 13.3
+     },
+     "showdown_weak_hands": {
+      "num": 4,
+      "n": 7,
+      "pct": 57.1
+     },
+     "river_aggression_weak_at_showdown": {
+      "num": 0,
+      "n": 1,
+      "pct": 0.0
+     },
+     "all_in_hands": {
+      "num": 2,
+      "n": 64,
+      "pct": 3.1
+     },
+     "aggression_factor": {
+      "value": 2.47,
+      "n": 52,
+      "aggressive": 37,
+      "calls": 15
+     }
+    },
+    "sizing": {
+     "open_raise_bb_median": {
+      "value": 7.5,
+      "n": 30
+     },
+     "three_bet_bb_median": {
+      "value": 20.5,
+      "n": 4
+     },
+     "bet_pct_pot_median": {
+      "flop": 74.9,
+      "turn": 100.0,
+      "river": 50.0
+     },
+     "bets_counted": {
+      "flop": 15,
+      "turn": 16,
+      "river": 2
+     }
+    }
+   },
+   "historical_avg_table_size": 3.7,
+   "description": "Plays a wide range and re-raises frequently preflop. Rarely folds when facing a 3-bet."
+  },
+  "Villain C": {
+   "hands": 1513,
+   "avg_table_size": 3.8,
+   "stats": {
+    "vpip": {
+     "pct": 60.5,
+     "num": 916,
+     "n": 1513
+    },
+    "pfr": {
+     "pct": 32.3,
+     "num": 489,
+     "n": 1513
+    },
+    "rfi": {
+     "pct": 53.9,
+     "num": 345,
+     "n": 640
+    },
+    "rfi_btn": {
+     "pct": 56.0,
+     "num": 150,
+     "n": 268
+    },
+    "rfi_sb": {
+     "pct": 46.8,
+     "num": 51,
+     "n": 109
+    },
+    "open_limp_when_first_in": {
+     "pct": 10.3,
+     "num": 66,
+     "n": 640
+    },
+    "iso_raise_vs_limp": {
+     "pct": 40.9,
+     "num": 54,
+     "n": 132
+    },
+    "bb_fold_vs_open": {
+     "pct": 37.0,
+     "num": 97,
+     "n": 262
+    },
+    "bb_3bet_vs_open": {
+     "pct": 8.8,
+     "num": 23,
+     "n": 262
+    },
+    "three_bet": {
+     "pct": 10.8,
+     "num": 69,
+     "n": 636
+    },
+    "fold_to_3bet": {
+     "pct": 19.0,
+     "num": 24,
+     "n": 126
+    },
+    "four_bet_vs_3bet": {
+     "pct": 1.6,
+     "num": 2,
+     "n": 126
+    },
+    "cbet_flop": {
+     "pct": 33.5,
+     "num": 82,
+     "n": 245
+    },
+    "barrel_turn": {
+     "pct": 57.9,
+     "num": 22,
+     "n": 38
+    },
+    "barrel_river": {
+     "pct": 58.3,
+     "num": 7,
+     "n": 12
+    },
+    "fold_to_cbet": {
+     "pct": 70.7,
+     "num": 145,
+     "n": 205
+    },
+    "raise_vs_cbet": {
+     "pct": 2.0,
+     "num": 4,
+     "n": 205
+    },
+    "fold_to_bet_flop": {
+     "pct": 66.8,
+     "num": 233,
+     "n": 349,
+     "benchmark_pct": 37.1,
+     "benchmark_approximate": true
+    },
+    "fold_to_bet_turn": {
+     "pct": 57.5,
+     "num": 123,
+     "n": 214,
+     "benchmark_pct": 38.9,
+     "benchmark_approximate": true
+    },
+    "fold_to_bet_river": {
+     "pct": 68.3,
+     "num": 56,
+     "n": 82,
+     "benchmark_pct": 44.8,
+     "benchmark_approximate": true
+    },
+    "check_raise": {
+     "pct": 2.2,
+     "num": 7,
+     "n": 316
+    },
+    "aggression_factor": {
+     "value": 2.04,
+     "n": 548,
+     "scope_note": "Historical sessions through Jun 27 2025; latest-session ratio is shown separately."
+    },
+    "wtsd": {
+     "pct": 20.0,
+     "num": 169,
+     "n": 844
+    },
+    "wsd": {
+     "pct": 69.4,
+     "num": 118,
+     "n": 170
+    },
+    "showdown_weak_hands": {
+     "pct": 52.9,
+     "num": 82,
+     "n": 155
+    },
+    "river_aggression_weak_at_showdown": {
+     "pct": 21.7,
+     "num": 5,
+     "n": 23
+    },
+    "all_in_hands": {
+     "pct": 3.0,
+     "num": 46,
+     "n": 1513
+    }
+   },
+   "sizing": {
+    "open_raise_bb_median": {
+     "value": 3.5,
+     "n": 340
+    },
+    "three_bet_bb_median": {
+     "value": 9.9,
+     "n": 63
+    },
+    "bet_pct_pot_median": {
+     "flop": 75.0,
+     "turn": 75.0,
+     "river": 75.0
+    },
+    "bets_counted": {
+     "flop": 175,
+     "turn": 93,
+     "river": 67
+    },
+    "scope_note": "Historical sessions through Jun 27 2025. Raw historical samples are unavailable; these medians are not pooled with the latest session."
+   },
+   "study_notes": [
+    {
+     "rule": "Villain C c-bets only 33.5% of the time (n=245). When he checks as the raiser, stab with weak hands and draws.",
+     "stat_ref": "villain c.cbet_flop",
+     "n": 245,
+     "status": "graded",
+     "template": "stab_vs_low_cbettor"
+    },
+    {
+     "rule": "Villain C folds to flop bets 66.8% of the time (n=349) versus a ~~37.1% benchmark. Bet the flop with any equity.",
+     "stat_ref": "villain c.fold_to_bet_flop",
+     "n": 349,
+     "status": "graded",
+     "template": "stab_vs_low_cbettor"
+    },
+    {
+     "rule": "Villain C folds to turn bets 57.5% of the time (n=214) versus a ~~38.9% benchmark. Keep barreling the turn.",
+     "stat_ref": "villain c.fold_to_bet_turn",
+     "n": 214,
+     "status": "graded",
+     "template": "barrel_vs_over_folder"
+    },
+    {
+     "rule": "Villain C folds to river bets 68.3% of the time (n=82) versus a ~~44.8% benchmark. Bluff the river.",
+     "stat_ref": "villain c.fold_to_bet_river",
+     "n": 82,
+     "status": "lean",
+     "template": "river_bluff_vs_over_folder"
+    },
+    {
+     "rule": "Villain C check-raises 2.2% of the time (n=316). When he does check-raise, treat it as strong and fold marginal hands.",
+     "stat_ref": "villain c.check_raise",
+     "n": 316,
+     "status": "graded",
+     "template": null
+    },
+    {
+     "rule": "Villain C's shown-down river bets were weak hands 21.7% of the time (n=23, small sample). Lean towards folding bluff-catchers.",
+     "stat_ref": "villain c.river_aggression_weak_at_showdown",
+     "n": 23,
+     "status": "hidden",
+     "template": "river_vs_value_heavy_bettor"
+    }
+   ],
+   "latest_session": {
+    "date": "2026-11-13",
+    "source_file": "2026-11-13",
+    "hands": 125,
+    "avg_table_size": 4.1,
+    "stats": {
+     "vpip": {
+      "num": 74,
+      "n": 125,
+      "pct": 59.2
+     },
+     "pfr": {
+      "num": 43,
+      "n": 125,
+      "pct": 34.4
+     },
+     "rfi": {
+      "num": 30,
+      "n": 53,
+      "pct": 56.6
+     },
+     "rfi_btn": {
+      "num": 16,
+      "n": 22,
+      "pct": 72.7
+     },
+     "rfi_sb": {
+      "num": 4,
+      "n": 10,
+      "pct": 40.0
+     },
+     "open_limp_when_first_in": {
+      "num": 3,
+      "n": 53,
+      "pct": 5.7
+     },
+     "iso_raise_vs_limp": {
+      "num": 10,
+      "n": 23,
+      "pct": 43.5
+     },
+     "bb_fold_vs_open": {
+      "num": 5,
+      "n": 16,
+      "pct": 31.2
+     },
+     "bb_3bet_vs_open": {
+      "num": 2,
+      "n": 16,
+      "pct": 12.5
+     },
+     "three_bet": {
+      "num": 3,
+      "n": 47,
+      "pct": 6.4
+     },
+     "fold_to_3bet": {
+      "num": 2,
+      "n": 9,
+      "pct": 22.2
+     },
+     "four_bet_vs_3bet": {
+      "num": 0,
+      "n": 9,
+      "pct": 0.0
+     },
+     "cbet_flop": {
+      "num": 7,
+      "n": 24,
+      "pct": 29.2
+     },
+     "barrel_turn": {
+      "num": 2,
+      "n": 3,
+      "pct": 66.7
+     },
+     "barrel_river": {
+      "num": 1,
+      "n": 1,
+      "pct": 100.0
+     },
+     "fold_to_cbet": {
+      "num": 14,
+      "n": 16,
+      "pct": 87.5
+     },
+     "raise_vs_cbet": {
+      "num": 0,
+      "n": 16,
+      "pct": 0.0
+     },
+     "fold_to_bet_flop": {
+      "num": 25,
+      "n": 32,
+      "pct": 78.1,
+      "benchmark_pct": 35.9
+     },
+     "fold_to_bet_turn": {
+      "num": 10,
+      "n": 20,
+      "pct": 50.0,
+      "benchmark_pct": 40.9
+     },
+     "fold_to_bet_river": {
+      "num": 3,
+      "n": 6,
+      "pct": 50.0,
+      "benchmark_pct": 44.3
+     },
+     "check_raise": {
+      "num": 0,
+      "n": 24,
+      "pct": 0.0
+     },
+     "wtsd": {
+      "num": 22,
+      "n": 73,
+      "pct": 30.1
+     },
+     "wsd": {
+      "num": 11,
+      "n": 22,
+      "pct": 50.0
+     },
+     "showdown_weak_hands": {
+      "num": 9,
+      "n": 13,
+      "pct": 69.2
+     },
+     "river_aggression_weak_at_showdown": {
+      "num": 1,
+      "n": 1,
+      "pct": 100.0
+     },
+     "all_in_hands": {
+      "num": 2,
+      "n": 125,
+      "pct": 1.6
+     },
+     "aggression_factor": {
+      "value": 1.44,
+      "n": 44,
+      "aggressive": 26,
+      "calls": 18
+     }
+    },
+    "sizing": {
+     "open_raise_bb_median": {
+      "value": 3.5,
+      "n": 40
+     },
+     "three_bet_bb_median": {
+      "value": 11.0,
+      "n": 3
+     },
+     "bet_pct_pot_median": {
+      "flop": 75.0,
+      "turn": 75.0,
+      "river": 100.0
+     },
+     "bets_counted": {
+      "flop": 11,
+      "turn": 8,
+      "river": 5
+     }
+    }
+   },
+   "historical_avg_table_size": 3.8,
+   "description": "Enters a lot of pots but continuation-bets only about a third of flops. Folds to about two-thirds of flop bets."
+  },
+  "Villain D": {
+   "hands": 2101,
+   "avg_table_size": 3.6,
+   "stats": {
+    "vpip": {
+     "pct": 61.6,
+     "num": 1294,
+     "n": 2101
+    },
+    "pfr": {
+     "pct": 23.7,
+     "num": 498,
+     "n": 2101
+    },
+    "rfi": {
+     "pct": 35.8,
+     "num": 327,
+     "n": 913
+    },
+    "rfi_btn": {
+     "pct": 38.4,
+     "num": 167,
+     "n": 435
+    },
+    "rfi_sb": {
+     "pct": 45.9,
+     "num": 72,
+     "n": 157
+    },
+    "open_limp_when_first_in": {
+     "pct": 24.3,
+     "num": 222,
+     "n": 913
+    },
+    "iso_raise_vs_limp": {
+     "pct": 35.7,
+     "num": 35,
+     "n": 98
+    },
+    "bb_fold_vs_open": {
+     "pct": 14.0,
+     "num": 55,
+     "n": 393
+    },
+    "bb_3bet_vs_open": {
+     "pct": 14.2,
+     "num": 56,
+     "n": 393
+    },
+    "three_bet": {
+     "pct": 10.3,
+     "num": 105,
+     "n": 1019
+    },
+    "fold_to_3bet": {
+     "pct": 13.0,
+     "num": 15,
+     "n": 115
+    },
+    "four_bet_vs_3bet": {
+     "pct": 19.1,
+     "num": 22,
+     "n": 115
+    },
+    "cbet_flop": {
+     "pct": 55.8,
+     "num": 144,
+     "n": 258
+    },
+    "barrel_turn": {
+     "pct": 60.0,
+     "num": 36,
+     "n": 60
+    },
+    "barrel_river": {
+     "pct": 29.4,
+     "num": 5,
+     "n": 17
+    },
+    "fold_to_cbet": {
+     "pct": 59.8,
+     "num": 201,
+     "n": 336
+    },
+    "raise_vs_cbet": {
+     "pct": 6.5,
+     "num": 22,
+     "n": 336
+    },
+    "fold_to_bet_flop": {
+     "pct": 53.6,
+     "num": 284,
+     "n": 530,
+     "benchmark_pct": 38.1,
+     "benchmark_approximate": true
+    },
+    "fold_to_bet_turn": {
+     "pct": 42.3,
+     "num": 104,
+     "n": 246,
+     "benchmark_pct": 38.5,
+     "benchmark_approximate": true
+    },
+    "fold_to_bet_river": {
+     "pct": 58.5,
+     "num": 76,
+     "n": 130,
+     "benchmark_pct": 42.1,
+     "benchmark_approximate": true
+    },
+    "check_raise": {
+     "pct": 7.9,
+     "num": 37,
+     "n": 466
+    },
+    "aggression_factor": {
+     "value": 2.01,
+     "n": 1043,
+     "scope_note": "Historical sessions through Jun 27 2025; latest-session ratio is shown separately."
+    },
+    "wtsd": {
+     "pct": 22.2,
+     "num": 268,
+     "n": 1205
+    },
+    "wsd": {
+     "pct": 61.2,
+     "num": 164,
+     "n": 268
+    },
+    "showdown_weak_hands": {
+     "pct": 55.0,
+     "num": 144,
+     "n": 262
+    },
+    "river_aggression_weak_at_showdown": {
+     "pct": 26.8,
+     "num": 15,
+     "n": 56
+    },
+    "all_in_hands": {
+     "pct": 2.2,
+     "num": 46,
+     "n": 2101
+    }
+   },
+   "sizing": {
+    "open_raise_bb_median": {
+     "value": 3.5,
+     "n": 355
+    },
+    "three_bet_bb_median": {
+     "value": 10.5,
+     "n": 90
+    },
+    "bet_pct_pot_median": {
+     "flop": 50.0,
+     "turn": 60.6,
+     "river": 75.0
+    },
+    "bets_counted": {
+     "flop": 257,
+     "turn": 210,
+     "river": 140
+    },
+    "scope_note": "Historical sessions through Jun 27 2025. Raw historical samples are unavailable; these medians are not pooled with the latest session."
+   },
+   "study_notes": [
+    {
+     "rule": "Villain D limps 24.3% of the time when first in (n=913). Raise to 4-5bb over his limp with a wide range.",
+     "stat_ref": "villain d.open_limp_when_first_in",
+     "n": 913,
+     "status": "graded",
+     "template": "iso_raise_limper"
+    },
+    {
+     "rule": "Villain D folds to a 3-bet only 13.0% of the time (n=115) and 4-bets 19.1% (n=115). Do not 3-bet bluff him; 3-bet for value only.",
+     "stat_ref": "villain d.fold_to_3bet",
+     "n": 115,
+     "status": "graded",
+     "template": "three_bet_bluff_vs_non_folder"
+    },
+    {
+     "rule": "Villain D folds the big blind to an open only 14.0% of the time (n=393). Open smaller and expect a call.",
+     "stat_ref": "villain d.bb_fold_vs_open",
+     "n": 393,
+     "status": "graded",
+     "template": null
+    },
+    {
+     "rule": "Villain D shows a pair or worse at 55.0% of showdowns (n=262). Bet second pair and weak top pair for thin value.",
+     "stat_ref": "villain d.showdown_weak_hands",
+     "n": 262,
+     "status": "graded",
+     "template": "thin_value_vs_caller"
+    },
+    {
+     "rule": "Villain D folds to river bets 58.5% of the time (n=130) versus a ~~42.1% benchmark, so river bluffs work after he checks.",
+     "stat_ref": "villain d.fold_to_bet_river",
+     "n": 130,
+     "status": "graded",
+     "template": "river_bluff_vs_over_folder"
+    },
+    {
+     "rule": "Villain D folds to turn bets only 42.3% of the time (n=246) versus a ~~38.5% benchmark. Do not bluff the turn into him.",
+     "stat_ref": "villain d.fold_to_bet_turn",
+     "n": 246,
+     "status": "graded",
+     "template": null
+    }
+   ],
+   "latest_session": {
+    "date": "2026-11-13",
+    "source_file": "2026-11-13",
+    "hands": 127,
+    "avg_table_size": 4.0,
+    "stats": {
+     "vpip": {
+      "num": 68,
+      "n": 127,
+      "pct": 53.5
+     },
+     "pfr": {
+      "num": 28,
+      "n": 127,
+      "pct": 22.0
+     },
+     "rfi": {
+      "num": 16,
+      "n": 49,
+      "pct": 32.7
+     },
+     "rfi_btn": {
+      "num": 7,
+      "n": 20,
+      "pct": 35.0
+     },
+     "rfi_sb": {
+      "num": 2,
+      "n": 8,
+      "pct": 25.0
+     },
+     "open_limp_when_first_in": {
+      "num": 9,
+      "n": 49,
+      "pct": 18.4
+     },
+     "iso_raise_vs_limp": {
+      "num": 5,
+      "n": 20,
+      "pct": 25.0
+     },
+     "bb_fold_vs_open": {
+      "num": 5,
+      "n": 26,
+      "pct": 19.2
+     },
+     "bb_3bet_vs_open": {
+      "num": 6,
+      "n": 26,
+      "pct": 23.1
+     },
+     "three_bet": {
+      "num": 7,
+      "n": 59,
+      "pct": 11.9
+     },
+     "fold_to_3bet": {
+      "num": 0,
+      "n": 4,
+      "pct": 0.0
+     },
+     "four_bet_vs_3bet": {
+      "num": 1,
+      "n": 4,
+      "pct": 25.0
+     },
+     "cbet_flop": {
+      "num": 11,
+      "n": 21,
+      "pct": 52.4
+     },
+     "barrel_turn": {
+      "num": 5,
+      "n": 6,
+      "pct": 83.3
+     },
+     "barrel_river": {
+      "num": 0,
+      "n": 3,
+      "pct": 0.0
+     },
+     "fold_to_cbet": {
+      "num": 5,
+      "n": 9,
+      "pct": 55.6
+     },
+     "raise_vs_cbet": {
+      "num": 1,
+      "n": 9,
+      "pct": 11.1
+     },
+     "fold_to_bet_flop": {
+      "num": 10,
+      "n": 20,
+      "pct": 50.0,
+      "benchmark_pct": 40.5
+     },
+     "fold_to_bet_turn": {
+      "num": 8,
+      "n": 14,
+      "pct": 57.1,
+      "benchmark_pct": 39.3
+     },
+     "fold_to_bet_river": {
+      "num": 4,
+      "n": 6,
+      "pct": 66.7,
+      "benchmark_pct": 39.0
+     },
+     "check_raise": {
+      "num": 0,
+      "n": 16,
+      "pct": 0.0
+     },
+     "wtsd": {
+      "num": 27,
+      "n": 66,
+      "pct": 40.9
+     },
+     "wsd": {
+      "num": 14,
+      "n": 27,
+      "pct": 51.9
+     },
+     "showdown_weak_hands": {
+      "num": 11,
+      "n": 25,
+      "pct": 44.0
+     },
+     "river_aggression_weak_at_showdown": {
+      "num": 1,
+      "n": 6,
+      "pct": 16.7
+     },
+     "all_in_hands": {
+      "num": 2,
+      "n": 127,
+      "pct": 1.6
+     },
+     "aggression_factor": {
+      "value": 2.94,
+      "n": 63,
+      "aggressive": 47,
+      "calls": 16
+     }
+    },
+    "sizing": {
+     "open_raise_bb_median": {
+      "value": 3.5,
+      "n": 21
+     },
+     "three_bet_bb_median": {
+      "value": 11.0,
+      "n": 7
+     },
+     "bet_pct_pot_median": {
+      "flop": 50.0,
+      "turn": 50.0,
+      "river": 75.0
+     },
+     "bets_counted": {
+      "flop": 19,
+      "turn": 16,
+      "river": 10
+     }
+    }
+   },
+   "historical_avg_table_size": 3.6,
+   "description": "Enters pots frequently and open-limps about a quarter of the time when first in. Rarely folds to a 3-bet."
+  },
+  "Tiger": {
+   "description": "Plays a wide range preflop but raises far less than he enters, calling and limping more than he 3-bets. Rarely folds when facing a 3-bet.",
+   "hands": 2233,
+   "avg_table_size": 3.6,
+   "stats": {
+    "vpip": {
+     "pct": 52.4,
+     "num": 1169,
+     "n": 2233
+    },
+    "pfr": {
+     "pct": 24.0,
+     "num": 535,
+     "n": 2233
+    },
+    "rfi": {
+     "pct": 40.3,
+     "num": 387,
+     "n": 961
+    },
+    "rfi_btn": {
+     "pct": 47.2,
+     "num": 230,
+     "n": 487
+    },
+    "rfi_sb": {
+     "pct": 34.5,
+     "num": 57,
+     "n": 165
+    },
+    "open_limp_when_first_in": {
+     "pct": 14.9,
+     "num": 143,
+     "n": 961
+    },
+    "iso_raise_vs_limp": {
+     "pct": 27.5,
+     "num": 30,
+     "n": 109
+    },
+    "bb_fold_vs_open": {
+     "pct": 30.8,
+     "num": 127,
+     "n": 413
+    },
+    "bb_3bet_vs_open": {
+     "pct": 9.0,
+     "num": 37,
+     "n": 413
+    },
+    "three_bet": {
+     "pct": 8.7,
+     "num": 88,
+     "n": 1016
+    },
+    "fold_to_3bet": {
+     "pct": 12.6,
+     "num": 16,
+     "n": 127
+    },
+    "four_bet_vs_3bet": {
+     "pct": 6.3,
+     "num": 8,
+     "n": 127
+    },
+    "cbet_flop": {
+     "pct": 52.4,
+     "num": 155,
+     "n": 296
+    },
+    "barrel_turn": {
+     "pct": 56.3,
+     "num": 40,
+     "n": 71
+    },
+    "barrel_river": {
+     "pct": 40.9,
+     "num": 9,
+     "n": 22
+    },
+    "fold_to_cbet": {
+     "pct": 67.8,
+     "num": 194,
+     "n": 286
+    },
+    "raise_vs_cbet": {
+     "pct": 2.1,
+     "num": 6,
+     "n": 286
+    },
+    "fold_to_bet_flop": {
+     "pct": 65.5,
+     "num": 307,
+     "n": 469,
+     "benchmark_pct": 39.3,
+     "benchmark_approximate": true
+    },
+    "fold_to_bet_turn": {
+     "pct": 53.3,
+     "num": 121,
+     "n": 227,
+     "benchmark_pct": 40.1,
+     "benchmark_approximate": true
+    },
+    "fold_to_bet_river": {
+     "pct": 67.2,
+     "num": 90,
+     "n": 134,
+     "benchmark_pct": 44.7,
+     "benchmark_approximate": true
+    },
+    "check_raise": {
+     "pct": 1.8,
+     "num": 7,
+     "n": 398
+    },
+    "aggression_factor": {
+     "value": 2.02,
+     "n": 818,
+     "scope_note": "Historical sessions through Jun 27 2025; latest-session ratio is shown separately."
+    },
+    "wtsd": {
+     "pct": 22.6,
+     "num": 250,
+     "n": 1108
+    },
+    "wsd": {
+     "pct": 66.8,
+     "num": 167,
+     "n": 250
+    },
+    "showdown_weak_hands": {
+     "pct": 51.6,
+     "num": 129,
+     "n": 250
+    },
+    "river_aggression_weak_at_showdown": {
+     "pct": 18.8,
+     "num": 6,
+     "n": 32
+    },
+    "all_in_hands": {
+     "pct": 1.1,
+     "num": 25,
+     "n": 2233
+    }
+   },
+   "sizing": {
+    "open_raise_bb_median": {
+     "value": 3.5,
+     "n": 414
+    },
+    "three_bet_bb_median": {
+     "value": 11.5,
+     "n": 83
+    },
+    "bet_pct_pot_median": {
+     "flop": 50.0,
+     "turn": 50.0,
+     "river": 75.0
+    },
+    "bets_counted": {
+     "flop": 256,
+     "turn": 183,
+     "river": 76
+    },
+    "scope_note": "Historical sessions through Jun 27 2025. Raw historical samples are unavailable; these medians are not pooled with the latest session."
+   },
+   "study_notes": [
+    {
+     "rule": "Your fold to a c-bet is 67.8% (n=286). You over-fold on the flop; defend with any piece or draw against the wide c-bettors.",
+     "stat_ref": "tiger.fold_to_cbet",
+     "n": 286,
+     "status": "graded",
+     "template": null
+    },
+    {
+     "rule": "You fold to river bets 67.2% of the time (n=134) versus a ~~44.7% benchmark. Bluff-catch more against Villain B, Villain C and Villain A.",
+     "stat_ref": "tiger.fold_to_bet_river",
+     "n": 134,
+     "status": "graded",
+     "template": null
+    },
+    {
+     "rule": "You check-raise only 1.8% of the time (n=398). Add flop check-raises with strong hands and draws.",
+     "stat_ref": "tiger.check_raise",
+     "n": 398,
+     "status": "graded",
+     "template": null
+    }
+   ],
+   "latest_session": {
+    "date": "2026-11-13",
+    "source_file": "2026-11-13",
+    "hands": 123,
+    "avg_table_size": 4.0,
+    "stats": {
+     "vpip": {
+      "num": 58,
+      "n": 123,
+      "pct": 47.2
+     },
+     "pfr": {
+      "num": 8,
+      "n": 123,
+      "pct": 6.5
+     },
+     "rfi": {
+      "num": 6,
+      "n": 44,
+      "pct": 13.6
+     },
+     "rfi_btn": {
+      "num": 4,
+      "n": 24,
+      "pct": 16.7
+     },
+     "rfi_sb": {
+      "num": 2,
+      "n": 5,
+      "pct": 40.0
+     },
+     "open_limp_when_first_in": {
+      "num": 19,
+      "n": 44,
+      "pct": 43.2
+     },
+     "iso_raise_vs_limp": {
+      "num": 1,
+      "n": 8,
+      "pct": 12.5
+     },
+     "bb_fold_vs_open": {
+      "num": 9,
+      "n": 21,
+      "pct": 42.9
+     },
+     "bb_3bet_vs_open": {
+      "num": 1,
+      "n": 21,
+      "pct": 4.8
+     },
+     "three_bet": {
+      "num": 1,
+      "n": 77,
+      "pct": 1.3
+     },
+     "fold_to_3bet": {
+      "num": 0,
+      "n": 0,
+      "pct": 0
+     },
+     "four_bet_vs_3bet": {
+      "num": 0,
+      "n": 0,
+      "pct": 0
+     },
+     "cbet_flop": {
+      "num": 4,
+      "n": 7,
+      "pct": 57.1
+     },
+     "barrel_turn": {
+      "num": 0,
+      "n": 1,
+      "pct": 0.0
+     },
+     "barrel_river": {
+      "num": 0,
+      "n": 0,
+      "pct": 0
+     },
+     "fold_to_cbet": {
+      "num": 9,
+      "n": 15,
+      "pct": 60.0
+     },
+     "raise_vs_cbet": {
+      "num": 0,
+      "n": 15,
+      "pct": 0.0
+     },
+     "fold_to_bet_flop": {
+      "num": 12,
+      "n": 27,
+      "pct": 44.4,
+      "benchmark_pct": 40.3
+     },
+     "fold_to_bet_turn": {
+      "num": 10,
+      "n": 23,
+      "pct": 43.5,
+      "benchmark_pct": 41.8
+     },
+     "fold_to_bet_river": {
+      "num": 5,
+      "n": 11,
+      "pct": 45.5,
+      "benchmark_pct": 32.8
+     },
+     "check_raise": {
+      "num": 0,
+      "n": 27,
+      "pct": 0.0
+     },
+     "wtsd": {
+      "num": 17,
+      "n": 52,
+      "pct": 32.7
+     },
+     "wsd": {
+      "num": 10,
+      "n": 17,
+      "pct": 58.8
+     },
+     "showdown_weak_hands": {
+      "num": 9,
+      "n": 17,
+      "pct": 52.9
+     },
+     "river_aggression_weak_at_showdown": {
+      "num": 0,
+      "n": 1,
+      "pct": 0.0
+     },
+     "all_in_hands": {
+      "num": 1,
+      "n": 123,
+      "pct": 0.8
+     },
+     "aggression_factor": {
+      "value": 0.65,
+      "n": 51,
+      "aggressive": 20,
+      "calls": 31
+     }
+    },
+    "sizing": {
+     "open_raise_bb_median": {
+      "value": 3.5,
+      "n": 7
+     },
+     "three_bet_bb_median": {
+      "value": 9.0,
+      "n": 1
+     },
+     "bet_pct_pot_median": {
+      "flop": 50.0,
+      "turn": 50.0,
+      "river": 74.9
+     },
+     "bets_counted": {
+      "flop": 8,
+      "turn": 6,
+      "river": 3
+     }
+    }
+   },
+   "historical_avg_table_size": 3.6
+  }
+ },
+ "stat_definitions": {
+  "vpip": "Voluntarily put money in pot: percent of hands where the player calls or raises preflop (blind posts excluded).",
+  "pfr": "Preflop raise: percent of hands where the player raises preflop.",
+  "rfi": "Raise first in: percent of times the player raises when everyone before has folded.",
+  "open_limp_when_first_in": "Percent of times the player limps (just calls the big blind) when first to voluntarily enter.",
+  "iso_raise_vs_limp": "Percent of times the player raises after a limper.",
+  "bb_fold_vs_open": "Percent of times the big blind folds facing an open raise.",
+  "bb_3bet_vs_open": "Percent of times the big blind re-raises an open.",
+  "three_bet": "Percent of 3-bet chances (facing one raise) where the player re-raises.",
+  "fold_to_3bet": "Percent of times the player folds after opening and facing a 3-bet.",
+  "four_bet_vs_3bet": "Percent of times the player re-raises after opening and facing a 3-bet.",
+  "cbet_flop": "Continuation bet: percent of times the preflop raiser bets the flop.",
+  "barrel_turn": "Percent of flop c-bets followed by a turn bet.",
+  "barrel_river": "Percent of turn bets followed by a river bet.",
+  "fold_to_cbet": "Percent of times the player folds to a flop c-bet.",
+  "raise_vs_cbet": "Percent of times the player raises a flop c-bet.",
+  "fold_to_bet_flop": "Percent of flop bets the player folds to. benchmark_pct is the average fold frequency needed to break even on a bluff of the bet sizes faced: bet / (pot + bet).",
+  "fold_to_bet_turn": "Same as fold_to_bet_flop for the turn.",
+  "fold_to_bet_river": "Same as fold_to_bet_flop for the river.",
+  "check_raise": "Percent of check opportunities facing a bet where the player raises.",
+  "wtsd": "Went to showdown: percent of seen flops that reach showdown.",
+  "wsd": "Won money at showdown: percent of showdowns won.",
+  "showdown_weak_hands": "Percent of the player's showdown hands that were a pair or worse.",
+  "river_aggression_weak_at_showdown": "Percent of the player's river bets that reached showdown and were a pair or worse.",
+  "all_in_hands": "Percent of hands where the player went all-in.",
+  "sample_rule": "n is the number of opportunities. n of 100 or more is graded, 30 to 99 is lean, under 30 is hidden."
+ },
+ "caveats": [
+  "Data covers 15 sessions and 2,563 unique hands, through Nov 13 2026. The latest game was 2\u20135-handed; actual seats and stack sizes are retained in the source audit.",
+  "Count-based percentages combine historical and latest-session opportunities. Historical average table sizes, aggression ratios and sizing medians are labeled separately; medians cannot be pooled from summaries.",
+  "Combined bluff benchmarks are approximate where the historical benchmark was already rounded. Benchmarks are break-even calculations, not solver output.",
+  "The Nov 13 hands are included in the existing player profiles.",
+  "Stats are descriptive. Existing exploit answers remain rule-based, not solver-verified.",
+  "Nov 13 updates Villain C, Villain D, Villain B and Tiger\u2019s profile. Historical sizing medians and aggression ratios are not pooled from summary medians."
+ ]
+}
