@@ -27,7 +27,7 @@
 
 <h2>Product Showcase (Prototype / Live App / 2-Min Video)</h2>
 
-<p><strong>Current Status:</strong> Build 4: the app is live at
+<p><strong>Current Status:</strong> Build 5: the app is live at
 <a href="https://potgeometry.com">potgeometry.com</a> (hosted through ChatGPT Sites; Squarespace holds only the domain's DNS). Build 4 was a user-testing build (Track B): a first-time user test drove six fixes, listed in the Build 4 log below, all verified live after shipping. The full security audit is written up in
 <a href="https://github.com/building-with-ai-f26/jl9717-sandbox/blob/main/SECURITY.md">SECURITY.md</a> at the top of the repo. The app code in this repo sits under <code>app/</code>; the live site can be ahead of the repo, and the repo is the version history used for rollback. PostHog analytics and session replay are running in the app and on this page.</p>
 
@@ -138,9 +138,9 @@
 <h3>Build 5 · Ship.installer: Launch Ops, Rollback Check &amp; 2-Min Video (Due Dec 7)</h3>
 
 <ul>
-  <li><strong>Launch Ops &amp; Safety:</strong> [Verified no exposed keys, set spend cap, tested 2-minute rollback]</li>
-  <li><strong>2-Minute Video &amp; Final Polish:</strong> [Link/embed above]</li>
-  <li><strong>Cost &amp; time this week:</strong> $[0.00] · [0] hours</li>
+  <li><strong>Launch Ops &amp; Safety:</strong> Verified Dec 4, 2026. Secrets: a full read of the live app's main code found no exposed keys. The only key the app touches is the visitor's own OpenAI key for the optional Explain feature (bring-your-own-key, stored in the visitor's own browser), so there is no owner key in the code and no owner-side API spend to cap; each Explain call (about $0.00082, measured Nov 30) is paid by the key's owner. Analytics: the PostHog snippet is live in the app shell and on this page, and the PostHog event feed shows mode_selected, drill_answered, and drill_completed arriving from the live site. Logs: build logs are the ChatGPT Sites version history (39 saved versions, v1 on Oct 26 to v39 on Nov 30); runtime logs are the browser console, because the app is static and has no server. Rollback: in a timed test on Dec 4, the previous saved version (v38) was deployed and verified live in 20.99 seconds, inside the 2-minute requirement; v39 was then redeployed and verified live. A code-only rollback is complete for this app because all user data lives in the browser.</li>
+  <li><strong>2-Minute Video &amp; Final Polish:</strong> Video in production; the link and embed go here when it is posted, before the Dec 7 deadline. It shows the problem, a complete run of the live app, the PostHog event feed, and the rollback result above.</li>
+  <li><strong>Cost &amp; time this week:</strong> $0.00 · about 1 hour (Dec 4 launch-ops session; the video session follows on a second build day)</li>
 </ul>
 
 </body>
