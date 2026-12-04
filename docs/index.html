@@ -32,6 +32,8 @@
 <a href="https://github.com/building-with-ai-f26/jl9717-sandbox/blob/main/SECURITY.md">SECURITY.md</a> at the top of the repo. The app code in this repo sits under <code>app/</code>; the live site can be ahead of the repo, and the repo is the version history used for rollback. PostHog analytics and session replay are running in the app and on this page.</p>
 
 <p><strong>Demo:</strong></p>
+<p><strong>Build 5 demo video:</strong> <a href="https://www.youtube.com/watch?v=s2IFVENWBno">Watch on YouTube</a></p>
+<iframe width="560" height="315" style="max-width:100%" src="https://www.youtube.com/embed/s2IFVENWBno" title="Pot Geometry Build 5 demo video" frameborder="0" allowfullscreen></iframe>
 <img class="shot" src="trainer-screenshot.png" alt="Screenshot of the GTO Trainer drill screen">
 <img class="shot" src="posthog-events.png" alt="PostHog event feed for potgeometry.com showing captured drill events">
 <p>PostHog event feed for potgeometry.com (Nov 30, 2026): custom events drill_answered and mode_selected captured from the live site alongside regular page activity.</p>
@@ -139,8 +141,8 @@
 
 <ul>
   <li><strong>Launch Ops &amp; Safety:</strong> Verified Dec 4, 2026. Secrets: a full read of the live app's main code found no exposed keys. The only key the app touches is the visitor's own OpenAI key for the optional Explain feature (bring-your-own-key, stored in the visitor's own browser), so there is no owner key in the code and no owner-side API spend to cap; each Explain call (about $0.00082, measured Nov 30) is paid by the key's owner. Analytics: the PostHog snippet is live in the app shell and on this page, and the PostHog event feed shows mode_selected, drill_answered, and drill_completed arriving from the live site. Logs: build logs are the ChatGPT Sites version history (39 saved versions, v1 on Oct 26 to v39 on Nov 30); runtime logs are the browser console, because the app is static and has no server. Rollback: in a timed test on Dec 4, the previous saved version (v38) was deployed and verified live in 20.99 seconds, inside the 2-minute requirement; v39 was then redeployed and verified live. A code-only rollback is complete for this app because all user data lives in the browser.</li>
-  <li><strong>2-Minute Video &amp; Final Polish:</strong> Video in production; the link and embed go here when it is posted, before the Dec 7 deadline. It shows the problem, a complete run of the live app, the PostHog event feed, and the rollback result above.</li>
-  <li><strong>Cost &amp; time this week:</strong> $0.00 · about 1 hour (Dec 4 launch-ops session; the video session follows on a second build day)</li>
+  <li><strong>2-Minute Video &amp; Final Polish:</strong> Demo video posted Dec 4, 2026: <a href="https://www.youtube.com/watch?v=s2IFVENWBno">youtube.com/watch?v=s2IFVENWBno</a> (embedded in the showcase above). It shows the problem, a complete run of the live app, the PostHog analytics evidence, and the rollback result above.</li>
+  <li><strong>Cost &amp; time this week:</strong> $0.00 · about 1.5 hours (Dec 4: launch-ops verification, rollback test, and demo video)</li>
 </ul>
 
 </body>
